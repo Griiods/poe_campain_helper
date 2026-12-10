@@ -1,6 +1,14 @@
-# Campain Helper
+# PoE Campain Helper
 
-Un carré qui reste posé sur Path of Exile 2 pendant la campagne, et qui laisse la souris au jeu.
+PoE Campain Helper est une application qui permet de vous orienter pendant la campagne de Path of Exile 2, en affichant des guides pré-écrits au format JSON, contenant les layouts des maps de la campagne. Cette interface est pensée comme un compagnon, et est en affichage au premier plan, pour éviter de devoir changer de fenêtre pour voir les images. Cette optimisation est pensée pour les joueurs ne disposant que d'un seul écran.
+
+Pour les joueurs possédant plusieurs écrans, rien ne vous empêche de déplacer l'application sur votre deuxième moniteur, et de l'opacifier à votre guise via le menu d'options.
+
+Le carré reste verrouillé pendant que vous jouez. La souris le traverse et revient au jeu. Le seul clic qu'il garde est celui du cadenas. Vous l'ouvrez pour déplacer la fenêtre par sa barre du haut, la redimensionner par les bords, ou changer de guide. Un clic dans Path of Exile, ou un second clic sur le cadenas, referme le verrou. Le dessin du cadenas suit cet état, fermé ou ouvert.
+
+Le guide suit la zone dans laquelle vous entrez. Quand une zone a plusieurs images, des flèches les font défiler une fois le carré déverrouillé. Un volet de texte peut s'ouvrir à côté : Zone décrit l'endroit où vous êtes, Général garde le reste du guide. Ce volet a son propre cadenas. Verrouillé, les deux onglets passent au gris et les clics le traversent, comme sur le carré.
+
+L'application retient le dossier de vos guides, l'opacité, la place et la taille des deux fenêtres, et le fait que le volet soit ouvert. Le nom de la zone et le niveau du personnage sont lus dans le journal du jeu. À chaque lancement, les fenêtres repartent verrouillées.
 
 ## L'exécutable
 
@@ -18,25 +26,25 @@ Le plein écran exclusif a l'habitude de couvrir les fenêtres posées au-dessus
 
 ### Ouvrir
 
-Tu lances l'exe. Le carré se place au-dessus du client. S'il a déjà une place et une taille enregistrées, il les reprend. Il démarre verrouillé.
+Vous lancez l'exe. Le carré se place au-dessus du client. S'il a déjà une place et une taille enregistrées, il les reprend. Il démarre verrouillé.
 
 ### Le cadenas
 
 Verrouillé, le cadenas est fermé. La souris traverse le carré et va au jeu. Le seul clic qui reste sur l'app est celui du cadenas.
 
-Un clic l'ouvre. Le cadenas dessiné s'ouvre aussi. Tu peux alors déplacer la fenêtre par la barre du haut, et la redimensionner par les bords. Le bouton pour charger un guide, les flèches du carrousel, le menu et la fermeture répondent dans cet état.
+Un clic l'ouvre. Le cadenas dessiné s'ouvre aussi. Vous pouvez alors déplacer la fenêtre par la barre du haut, et la redimensionner par les bords. Le bouton pour charger un guide, les flèches du carrousel, le menu et la fermeture répondent dans cet état.
 
 Un second clic sur le cadenas, ou un clic dans la fenêtre de Path of Exile, referme le verrou.
 
 ### Le volet de texte
 
-Dans le menu, « Détacher le texte » ouvre un second cadre. L'onglet Zone suit l'endroit où tu es. Général garde le reste du guide. Le volet a son propre cadenas.
+Dans le menu, « Détacher le texte » ouvre un second cadre. L'onglet Zone suit l'endroit où vous êtes. Général garde le reste du guide. Le volet a son propre cadenas.
 
-Verrouillé, les deux onglets passent au gris, et les clics traversent, sauf son cadenas. Déverrouillé, tu fais défiler le texte, tu changes d'onglet, tu déplaces le volet par sa barre du haut, et tu peux le fermer.
+Verrouillé, les deux onglets passent au gris, et les clics traversent, sauf son cadenas. Déverrouillé, vous faites défiler le texte, vous changez d'onglet, vous déplacez le volet par sa barre du haut, et vous pouvez le fermer.
 
 ### Le guide
 
-Le menu, « Charger un guide », te fait choisir un fichier JSON. L'app retient le dossier qui le contient, et elle le relit au lancement suivant. « Recharger » relit ce dossier. « Oublier ce dossier » le lâche.
+Le menu, « Charger un guide », vous fait choisir un fichier JSON. L'app retient le dossier qui le contient, et elle le relit au lancement suivant. « Recharger » relit ce dossier. « Oublier ce dossier » le lâche.
 
 Le même menu règle l'opacité du fond. « Retour vers l'app » revient au carré.
 
@@ -46,4 +54,4 @@ D'un lancement à l'autre, l'app garde l'opacité, le dossier du guide, la place
 
 ## Guides
 
-Les JSON de `data/guides` sont là pour ton usage, dans ce dépôt privé. L'exécutable ne les embarque pas. Une version donnée à quelqu'un d'autre serait le programme seul : chacun apporte son propre dossier de guide.
+Les JSON de `data/guides` sont là pour votre usage, dans ce dépôt privé. L'exécutable ne les embarque pas. Une version donnée à quelqu'un d'autre serait le programme seul : chacun apporte son propre dossier de guide.
