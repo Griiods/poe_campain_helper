@@ -8,5 +8,8 @@ dist-ssr
 !.vscode/extensions.json
 .idea
 .DS_Store
-src-tauri/target
+src-tauri/target/*
+!src-tauri/target/release/
+src-tauri/target/release/*
+!src-tauri/target/release/poe_campain_helper.exe
 src-tauri/gen
