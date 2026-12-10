@@ -119,6 +119,7 @@ pub fn run() {
             step_slide,
             set_notes,
             notes_ready,
+            menu_ready,
             quit
         ])
         .run(tauri::generate_context!())
@@ -1398,11 +1399,7 @@ fn show_menu(app: &AppHandle) -> Result<(), tauri::Error> {
         position_menu(app, &menu)?;
         menu.show()?;
         menu.set_focus()?;
-        let opacity = models(app)
-            .lock()
-            .unwrap_or_else(|poison| poison.into_inner())
-            .opacity;
-        emit_opacity(app, opacity);
+        emit_menu_state(app);
         return Ok(());
     }
     let menu = WebviewWindowBuilder::new(app, MENU, WebviewUrl::App("menu.html".into()))
@@ -1423,12 +1420,24 @@ fn show_menu(app: &AppHandle) -> Result<(), tauri::Error> {
         }
     });
     menu.show()?;
-    let opacity = models(app)
-            .lock()
-            .unwrap_or_else(|poison| poison.into_inner())
-            .opacity;
-        emit_opacity(app, opacity);
     Ok(())
+}
+
+#[tauri::command]
+fn menu_ready(app: AppHandle) {
+    emit_menu_state(&app);
+}
+
+fn emit_menu_state(app: &AppHandle) {
+    let held = models(app);
+    let model = held
+        .lock()
+        .unwrap_or_else(|poison| poison.into_inner());
+    let opacity = model.opacity;
+    let open = model.notes_open;
+    drop(model);
+    emit_opacity(app, opacity);
+    emit_notes(app, open);
 }
 
 fn position_menu(app: &AppHandle, menu: &WebviewWindow) -> Result<(), tauri::Error> {

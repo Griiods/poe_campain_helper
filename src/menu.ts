@@ -3,9 +3,11 @@ import { listen } from "@tauri-apps/api/event";
 
 const input = document.querySelector<HTMLInputElement>("#opacity");
 const output = document.querySelector("#opacity-value");
+const popOut = document.querySelector<HTMLInputElement>("#pop-out");
 
 function show(opacity: number) {
   if (input) {
+    input.disabled = false;
     input.value = String(opacity);
   }
   if (output) {
@@ -13,8 +15,17 @@ function show(opacity: number) {
   }
 }
 
-void listen<number>("opacity", (event) => {
-  show(event.payload);
+void Promise.all([
+  listen<number>("opacity", (event) => {
+    show(event.payload);
+  }),
+  listen<boolean>("notes", (event) => {
+    if (popOut) {
+      popOut.checked = event.payload;
+    }
+  }),
+]).then(() => {
+  void invoke("menu_ready");
 });
 
 input?.addEventListener("input", () => {
@@ -30,7 +41,6 @@ document.querySelector("#back")?.addEventListener("click", () => {
 });
 
 const status = document.querySelector("#guide-status");
-const popOut = document.querySelector<HTMLInputElement>("#pop-out");
 
 function report(error: unknown) {
   if (!status) {
@@ -61,10 +71,4 @@ document.querySelector("#reload-guide")?.addEventListener("click", () => {
 
 popOut?.addEventListener("change", () => {
   void invoke("set_notes", { open: popOut.checked });
-});
-
-void listen<boolean>("notes", (event) => {
-  if (popOut) {
-    popOut.checked = event.payload;
-  }
 });
