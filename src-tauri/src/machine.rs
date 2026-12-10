@@ -83,14 +83,14 @@ impl Machine {
                     Fx::Topmost(true),
                 ]
             }
-            (Phase::Locked | Phase::Unlocked, Event::DragBegan) => {
+            (Phase::Unlocked, Event::DragBegan) => {
                 self.phase = Phase::Moving;
                 self.user_moved = true;
                 vec![Fx::IgnoreClicks(false)]
             }
             (Phase::Moving, Event::DragEnded) => {
-                self.phase = Phase::Locked;
-                vec![Fx::IgnoreClicks(true), Fx::Topmost(true)]
+                self.phase = Phase::Unlocked;
+                vec![Fx::IgnoreClicks(false), Fx::Topmost(false)]
             }
             (Phase::Locked | Phase::Unlocked, Event::OpenMenu) => {
                 self.phase = Phase::Menu;
@@ -186,23 +186,22 @@ mod tests {
     }
 
     #[test]
-    fn drag_ends_locked_and_marks_user_move() {
+    fn drag_from_locked_does_nothing() {
         let mut machine = Machine::new();
+        assert!(machine.on(Event::DragBegan).is_empty());
+        assert_eq!(machine.phase, Phase::Locked);
+        assert!(!machine.user_moved);
+    }
+
+    #[test]
+    fn drag_ends_unlocked_and_marks_user_move() {
+        let mut machine = Machine::new();
+        machine.on(Event::ShortClick);
         machine.on(Event::DragBegan);
         assert_eq!(machine.phase, Phase::Moving);
         assert!(machine.user_moved);
         machine.on(Event::DragEnded);
-        assert_eq!(machine.phase, Phase::Locked);
-    }
-
-    #[test]
-    fn drag_from_unlocked_ends_locked() {
-        let mut machine = Machine::new();
-        machine.on(Event::ShortClick);
-        machine.on(Event::DragBegan);
-        machine.on(Event::DragEnded);
-        assert_eq!(machine.phase, Phase::Locked);
-        assert!(machine.user_moved);
+        assert_eq!(machine.phase, Phase::Unlocked);
     }
 
     #[test]
@@ -232,9 +231,11 @@ mod tests {
     #[test]
     fn user_move_skips_auto_place() {
         let mut machine = Machine::new();
+        machine.on(Event::ShortClick);
         machine.on(Event::DragBegan);
         machine.on(Event::DragEnded);
         let fx = machine.on(Event::Front(Front::Client));
+        assert_eq!(machine.phase, Phase::Locked);
         assert!(!fx.contains(&Fx::PlaceOnce));
     }
 

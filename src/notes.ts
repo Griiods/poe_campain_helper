@@ -1,6 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
-import { getCurrentWindow } from "@tauri-apps/api/window";
 import { fill, fillPages, type Block, type Page } from "./blocks";
 
 const zone = document.querySelector<HTMLElement>("#notes-zone");
@@ -80,7 +79,7 @@ document.querySelector("#close-notes")?.addEventListener("click", () => {
 
 document.querySelector("#notes-drag")?.addEventListener("pointerdown", (event) => {
   event.preventDefault();
-  void getCurrentWindow().startDragging();
+  void invoke("begin_drag", { target: "notes" });
 });
 
 document.querySelectorAll<HTMLElement>(".edge").forEach((edge) => {

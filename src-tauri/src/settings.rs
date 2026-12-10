@@ -8,11 +8,40 @@ pub const DEFAULT_OPACITY: f64 = 0.2;
 pub const MIN_OPACITY: f64 = 0.05;
 pub const MAX_OPACITY: f64 = 0.8;
 
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct Frame {
+    pub x: i32,
+    pub y: i32,
+    pub width: u32,
+    pub height: u32,
+}
+
 #[derive(Debug, Serialize, Deserialize)]
 struct FileBody {
     opacity: f64,
     #[serde(default)]
     progress: Progress,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    guide_dir: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    square: Option<Frame>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    notes: Option<Frame>,
+    #[serde(default, skip_serializing_if = "is_false")]
+    notes_open: bool,
+}
+
+fn is_false(value: &bool) -> bool {
+    !*value
+}
+
+pub struct Saved {
+    pub opacity: f64,
+    pub progress: Progress,
+    pub guide_dir: Option<PathBuf>,
+    pub square: Option<Frame>,
+    pub notes: Option<Frame>,
+    pub notes_open: bool,
 }
 
 pub fn clamp_opacity(value: f64) -> f64 {
@@ -30,35 +59,52 @@ pub fn settings_path() -> Result<PathBuf, String> {
         .join("settings.json"))
 }
 
-pub fn load() -> (f64, Progress) {
+pub fn load() -> Saved {
     let path = match settings_path() {
         Ok(path) => path,
         Err(error) => {
             eprintln!("{error}");
-            return (DEFAULT_OPACITY, Progress::default());
+            return Saved::empty();
         }
     };
     match std::fs::read_to_string(&path) {
         Ok(text) => parse_file(&text, &path),
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
-            (DEFAULT_OPACITY, Progress::default())
-        }
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Saved::empty(),
         Err(error) => {
             eprintln!("lecture {} : {error}", path.display());
-            (DEFAULT_OPACITY, Progress::default())
+            Saved::empty()
         }
     }
 }
 
-pub fn store(opacity: f64, progress: &Progress) -> Result<(), String> {
+pub fn store(
+    opacity: f64,
+    progress: &Progress,
+    guide_dir: Option<&Path>,
+    square: Option<&Frame>,
+    notes: Option<&Frame>,
+    notes_open: bool,
+) -> Result<(), String> {
     let path = settings_path()?;
     if let Some(parent) = path.parent() {
         std::fs::create_dir_all(parent)
             .map_err(|error| format!("création de {} : {error}", parent.display()))?;
     }
+    let guide_dir = guide_dir.and_then(|dir| {
+        let value = dir.to_string_lossy().into_owned();
+        if value.is_empty() {
+            None
+        } else {
+            Some(value)
+        }
+    });
     let body = serde_json::to_string_pretty(&FileBody {
         opacity: clamp_opacity(opacity),
         progress: progress.clone(),
+        guide_dir,
+        square: square.cloned().and_then(sane_frame),
+        notes: notes.cloned().and_then(sane_frame),
+        notes_open,
     })
     .map_err(|error| format!("sérialisation des réglages : {error}"))?;
     let temporary = path.with_extension("json.tmp");
@@ -69,12 +115,49 @@ pub fn store(opacity: f64, progress: &Progress) -> Result<(), String> {
     Ok(())
 }
 
-fn parse_file(text: &str, path: &Path) -> (f64, Progress) {
+fn parse_file(text: &str, path: &Path) -> Saved {
     match serde_json::from_str::<FileBody>(text) {
-        Ok(body) => (clamp_opacity(body.opacity), body.progress),
+        Ok(body) => Saved {
+            opacity: clamp_opacity(body.opacity),
+            progress: body.progress,
+            guide_dir: body.guide_dir.and_then(guide_dir_from),
+            square: body.square.and_then(sane_frame),
+            notes: body.notes.and_then(sane_frame),
+            notes_open: body.notes_open,
+        },
         Err(error) => {
             eprintln!("analyse de {} : {error}", path.display());
-            (DEFAULT_OPACITY, Progress::default())
+            Saved::empty()
+        }
+    }
+}
+
+fn sane_frame(frame: Frame) -> Option<Frame> {
+    if (80..=8000).contains(&frame.width) && (80..=8000).contains(&frame.height) {
+        Some(frame)
+    } else {
+        None
+    }
+}
+
+fn guide_dir_from(value: String) -> Option<PathBuf> {
+    let trimmed = value.trim();
+    if trimmed.is_empty() {
+        None
+    } else {
+        Some(PathBuf::from(trimmed))
+    }
+}
+
+impl Saved {
+    fn empty() -> Self {
+        Self {
+            opacity: DEFAULT_OPACITY,
+            progress: Progress::default(),
+            guide_dir: None,
+            square: None,
+            notes: None,
+            notes_open: false,
         }
     }
 }
@@ -94,16 +177,47 @@ mod tests {
     #[test]
     fn parse_clamps_stored_value() {
         let path = Path::new("settings.json");
-        assert_eq!(parse_file(r#"{"opacity": 1.4}"#, path).0, MAX_OPACITY);
-        assert_eq!(parse_file("{}", path).0, DEFAULT_OPACITY);
+        assert_eq!(parse_file(r#"{"opacity": 1.4}"#, path).opacity, MAX_OPACITY);
+        assert_eq!(parse_file("{}", path).opacity, DEFAULT_OPACITY);
     }
 
     #[test]
     fn opacity_file_without_progress_still_loads() {
         let path = Path::new("settings.json");
-        let (opacity, progress) = parse_file(r#"{"opacity": 0.18}"#, path);
-        assert_eq!(opacity, 0.18);
-        assert!(progress.zone_name.is_empty());
-        assert!(progress.levels.is_empty());
+        let saved = parse_file(r#"{"opacity": 0.18}"#, path);
+        assert_eq!(saved.opacity, 0.18);
+        assert!(saved.progress.zone_name.is_empty());
+        assert!(saved.progress.levels.is_empty());
+        assert!(saved.guide_dir.is_none());
+    }
+
+    #[test]
+    fn guide_dir_is_kept_and_blank_is_absent() {
+        let path = Path::new("settings.json");
+        let saved = parse_file(r#"{"opacity": 0.55, "guide_dir": "C:/guides"}"#, path);
+        assert_eq!(saved.guide_dir.unwrap(), PathBuf::from("C:/guides"));
+        assert!(parse_file(r#"{"opacity": 0.55, "guide_dir": "  "}"#, path)
+            .guide_dir
+            .is_none());
+    }
+
+    #[test]
+    fn layout_is_kept_and_a_tiny_frame_is_dropped() {
+        let path = Path::new("settings.json");
+        let saved = parse_file(
+            r#"{"opacity":0.55,"notes_open":true,"square":{"x":10,"y":20,"width":400,"height":400},"notes":{"x":1,"y":2,"width":10,"height":10}}"#,
+            path,
+        );
+        assert!(saved.notes_open);
+        assert_eq!(
+            saved.square.unwrap(),
+            Frame {
+                x: 10,
+                y: 20,
+                width: 400,
+                height: 400
+            }
+        );
+        assert!(saved.notes.is_none());
     }
 }

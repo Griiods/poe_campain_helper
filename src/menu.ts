@@ -24,6 +24,9 @@ void Promise.all([
       popOut.checked = event.payload;
     }
   }),
+  listen<GuidePlace>("guide-place", (event) => {
+    showPlace(event.payload);
+  }),
 ]).then(() => {
   void invoke("menu_ready");
 });
@@ -41,6 +44,23 @@ document.querySelector("#back")?.addEventListener("click", () => {
 });
 
 const status = document.querySelector("#guide-status");
+const reload = document.querySelector<HTMLButtonElement>("#reload-guide");
+const forget = document.querySelector<HTMLButtonElement>("#forget-guide");
+
+type GuidePlace = { name: string | null; error: string | null };
+
+function showPlace(place: GuidePlace) {
+  if (status) {
+    status.textContent = place.error ?? place.name ?? "";
+  }
+  const remembered = place.name != null && place.name !== "";
+  if (reload) {
+    reload.hidden = !remembered;
+  }
+  if (forget) {
+    forget.hidden = !remembered;
+  }
+}
 
 function report(error: unknown) {
   if (!status) {
@@ -50,23 +70,15 @@ function report(error: unknown) {
 }
 
 document.querySelector("#load-guide")?.addEventListener("click", () => {
-  void invoke<boolean>("pick_guide")
-    .then((loaded) => {
-      if (status && loaded) {
-        status.textContent = "Guide chargé.";
-      }
-    })
-    .catch(report);
+  void invoke<boolean>("pick_guide").catch(report);
 });
 
 document.querySelector("#reload-guide")?.addEventListener("click", () => {
-  void invoke("reload_guide")
-    .then(() => {
-      if (status) {
-        status.textContent = "Guide rechargé.";
-      }
-    })
-    .catch(report);
+  void invoke("reload_guide").catch(report);
+});
+
+forget?.addEventListener("click", () => {
+  void invoke("forget_guide").catch(report);
 });
 
 popOut?.addEventListener("change", () => {

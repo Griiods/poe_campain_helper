@@ -10,18 +10,23 @@
   <body data-view="menu">
     <main class="menu">
       <h1>Réglages</h1>
+      <section class="guide">
+        <p id="guide-status"></p>
+        <div class="guide-actions">
+          <button id="load-guide" type="button">Charger un guide</button>
+          <button id="reload-guide" type="button" hidden>Recharger</button>
+        </div>
+        <button id="forget-guide" type="button" hidden>Oublier ce dossier</button>
+      </section>
       <label class="opacity" for="opacity">
-        Opacité du fond
+        <span>Opacité</span>
         <input id="opacity" type="range" min="0.05" max="0.8" step="0.01" value="0.2" disabled />
         <output id="opacity-value" for="opacity">…</output>
       </label>
-      <button id="load-guide" type="button">Charger un guide</button>
-      <button id="reload-guide" type="button">Recharger le guide</button>
       <label class="popout" for="pop-out">
         <input id="pop-out" type="checkbox" />
         Détacher le texte
       </label>
-      <p id="guide-status"></p>
       <button id="back" type="button">Retour vers l'app</button>
     </main>
   </body>

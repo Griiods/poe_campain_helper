@@ -10,9 +10,13 @@
   <body data-phase="locked" data-guide="off" data-notes="closed">
     <div class="panel">
       <button id="padlock" class="chrome" type="button" aria-label="Verrou">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="lock-closed" viewBox="0 0 24 24" aria-hidden="true">
           <rect x="5" y="11" width="14" height="9" rx="1.5"></rect>
           <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
+        </svg>
+        <svg class="lock-open" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="5" y="11" width="14" height="9" rx="1.5"></rect>
+          <path d="M8 9V6a4 4 0 0 1 8 0"></path>
         </svg>
       </button>
       <button id="open-text" class="chrome" type="button" aria-label="Texte">
@@ -41,6 +45,7 @@
           <path d="M7 7l10 10M17 7L7 17"></path>
         </svg>
       </button>
+      <div id="square-drag"></div>
       <div id="layout-frame">
         <img id="layout" alt="" referrerpolicy="no-referrer" hidden />
       </div>

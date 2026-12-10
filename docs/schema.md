@@ -61,7 +61,7 @@ Un déplacement du curseur de plus de 4 px entre l'appui et le relâchement est 
 Un seul fichier.
 
 ```json
-{ "opacity": 0.2 }
+{ "opacity": 0.2, "guide_dir": null }
 ```
 
 Chemin : `%APPDATA%\poe_campain_helper\settings.json`.
@@ -69,8 +69,9 @@ Chemin : `%APPDATA%\poe_campain_helper\settings.json`.
 | Champ | Type | Défaut | Borne |
 | --- | --- | --- | --- |
 | `opacity` | nombre | `0.2` | `0.05` à `0.8` |
+| `guide_dir` | chemin ou absent | absent | un dossier qui existe au moment de l'écriture |
 
-Le fichier contient aussi la progression lue dans le journal. Ne sont pas écrits : position, taille, écran, dossier de guide, option de fenêtre de texte.
+Le fichier contient aussi la progression lue dans le journal, et la disposition du carré et du volet : position, taille, et si le volet est ouvert. Ne sont pas écrits : l'état du cadenas, ni un choix d'écran séparé de ces coordonnées.
 
 ## Source de premier plan
 
@@ -94,7 +95,7 @@ Décisions du 10 décembre 2026. Le contenu des zones n'est pas encore figé : l
 
 ### Dossier
 
-Un seul dossier par session, choisi dans le menu. Il n'est pas relu au lancement suivant : chaque ouverture redemande un chargement. Le menu peut recharger ce dossier pendant la session.
+Un seul dossier, choisi dans le menu, puis retenu. Au lancement suivant il est relu s'il existe encore et contient au moins un JSON. S'il a disparu, le chemin est oublié et le carré redemande un chargement. Si un JSON ne se lit pas, le chemin reste et le menu affiche l'erreur. Le menu peut recharger ce dossier, ou l'oublier pour le prochain lancement.
 
 Sans dossier chargé, le carré montre un gros bouton. Il reçoit le clic même en `Locked` et ouvre le menu. Il disparaît dès que le dossier est chargé.
 

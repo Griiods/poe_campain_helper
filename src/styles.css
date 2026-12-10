@@ -53,6 +53,35 @@ body {
   left: 8px;
 }
 
+#padlock .lock-open {
+  display: none;
+}
+
+body[data-phase="unlocked"] #padlock .lock-closed {
+  display: none;
+}
+
+body[data-phase="unlocked"] #padlock .lock-open {
+  display: block;
+}
+
+#square-drag,
+#notes-drag {
+  display: none;
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  right: 14px;
+  left: 14px;
+  height: 34px;
+  cursor: grab;
+}
+
+body[data-phase="unlocked"] #square-drag,
+body[data-view="notes"][data-phase="unlocked"] #notes-drag {
+  display: block;
+}
+
 #open-menu {
   left: 44px;
   display: none;
@@ -226,23 +255,14 @@ body[data-view="notes"] .tabs {
   left: 48px;
 }
 
-#notes-drag {
-  position: absolute;
-  z-index: 5;
-  top: 8px;
-  left: 176px;
-  right: 48px;
-  height: 32px;
-  cursor: grab;
-}
-
-body[data-view="notes"] #notes-drag {
-  left: 216px;
-}
-
-body[data-view="notes"][data-phase="locked"] .tabs button,
-body[data-view="notes"][data-phase="locked"] #notes-drag {
+body[data-view="notes"][data-phase="locked"] .tabs button {
   pointer-events: none;
+}
+
+body[data-view="notes"][data-phase="locked"] .tabs button {
+  background: #3a3632;
+  color: rgb(243 239 230 / 0.4);
+  cursor: default;
 }
 
 #close-notes {
@@ -381,28 +401,50 @@ body[data-view="notes"][data-phase="unlocked"] .edge {
 .menu {
   box-sizing: border-box;
   min-height: 100%;
-  padding: 28px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 12px;
   background: #171410;
   color: #f3efe6;
 }
 
 .menu h1 {
   margin: 0;
-  font-size: 22px;
+  font-size: 16px;
   font-weight: 600;
 }
 
-.opacity {
-  display: grid;
+.guide {
+  display: flex;
+  flex-direction: column;
   gap: 8px;
-  max-width: 420px;
+}
+
+.guide-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.opacity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.opacity span {
+  flex: none;
 }
 
 .opacity input {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
+}
+
+.opacity output {
+  flex: none;
+  min-width: 3.2em;
+  text-align: right;
 }
 
 .popout {
@@ -414,15 +456,17 @@ body[data-view="notes"][data-phase="unlocked"] .edge {
 #guide-status {
   margin: 0;
   min-height: 1.2em;
-  font-size: 14px;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 #load-guide,
 #reload-guide,
 #back {
-  align-self: flex-end;
-  min-height: 40px;
-  padding: 0 16px;
+  min-height: 36px;
+  padding: 0 14px;
   border: 0;
   border-radius: 8px;
   background: #e7e2d8;
@@ -431,6 +475,29 @@ body[data-view="notes"][data-phase="unlocked"] .edge {
   cursor: pointer;
 }
 
+#load-guide {
+  flex: 1;
+}
+
+#reload-guide {
+  flex: none;
+  background: transparent;
+  color: #f3efe6;
+  border: 1px solid rgb(232 228 220 / 0.35);
+}
+
+#forget-guide {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgb(243 239 230 / 0.72);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
 #back {
+  width: 100%;
   margin-top: auto;
 }

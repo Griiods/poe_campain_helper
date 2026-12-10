@@ -118,6 +118,11 @@ document.querySelector("#padlock")?.addEventListener("pointerdown", (event) => {
   void invoke("begin_padlock");
 });
 
+document.querySelector("#square-drag")?.addEventListener("pointerdown", (event) => {
+  event.preventDefault();
+  void invoke("begin_drag");
+});
+
 document.querySelector("#open-menu")?.addEventListener("click", () => {
   void invoke("open_menu");
 });

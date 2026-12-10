@@ -6,12 +6,14 @@ mod settings;
 mod win;
 
 use machine::{Event, Front, Fx, Machine, Phase};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 use tauri::menu::{Menu, MenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
 use tauri::{
-    AppHandle, Emitter, LogicalPosition, LogicalSize, Manager, PhysicalPosition, WebviewUrl,
+    AppHandle, Emitter, LogicalPosition, LogicalSize, Manager, PhysicalPosition, PhysicalSize,
+    WebviewUrl,
     WebviewWindow, WebviewWindowBuilder, WindowEvent,
 };
 
@@ -19,6 +21,10 @@ const SQUARE: &str = "square";
 const MENU: &str = "menu";
 const NOTES: &str = "notes";
 const MARGIN: f64 = 24.0;
+const MENU_WIDTH: f64 = 420.0;
+const MENU_HEIGHT: f64 = 320.0;
+
+static LAYOUT_TICKET: AtomicU64 = AtomicU64::new(0);
 const DRAG_PX: f64 = 4.0;
 const PAD_LEFT: f64 = 8.0;
 const PAD_TOP: f64 = 8.0;
@@ -30,14 +36,17 @@ struct Model {
     progress: journal::Progress,
     guide: Option<guide::Guide>,
     guide_dir: Option<std::path::PathBuf>,
+    guide_error: Option<String>,
+    square_frame: Option<settings::Frame>,
+    notes_frame: Option<settings::Frame>,
     slide_index: usize,
     zone_key: String,
     notes_open: bool,
     notes_creating: bool,
     notes_locked: bool,
-    notes_press_locked: bool,
     notes_click_through: bool,
     armed: bool,
+    lock_press: bool,
     dragging: bool,
     press_cursor: (i32, i32),
     press_window: (i32, i32),
@@ -63,21 +72,26 @@ pub fn run() {
             });
         }))
         .setup(|app| {
-            let (opacity, progress) = settings::load();
+            let saved = settings::load();
+            let square_frame = saved.square.clone();
+            let restore_notes = saved.notes_open;
             app.manage(Arc::new(Mutex::new(Model {
                 machine: Machine::new(),
-                opacity,
-                progress,
+                opacity: saved.opacity,
+                progress: saved.progress,
                 guide: None,
-                guide_dir: None,
+                guide_dir: saved.guide_dir,
+                guide_error: None,
+                square_frame: saved.square,
+                notes_frame: saved.notes,
                 slide_index: 0,
                 zone_key: String::new(),
                 notes_open: false,
                 notes_creating: false,
                 notes_locked: true,
-                notes_press_locked: false,
                 notes_click_through: false,
                 armed: false,
+                lock_press: false,
                 dragging: false,
                 press_cursor: (0, 0),
                 press_window: (0, 0),
@@ -93,9 +107,22 @@ pub fn run() {
             })));
 
             let square = build_square(app.handle())?;
-            place_initial(app.handle(), &square);
+            if let Some(frame) = square_frame {
+                apply_frame_square(&square, &frame);
+                let held = models(app.handle());
+                let mut model = held.lock().unwrap_or_else(|poison| poison.into_inner());
+                model.machine.user_moved = true;
+                model.machine.placed = true;
+            } else {
+                place_initial(app.handle(), &square);
+            }
             bind_square_focus(app.handle(), &square);
             show_without_stealing_focus(&square);
+            restore_saved_guide(app.handle());
+            if restore_notes {
+                let handle = app.handle().clone();
+                std::thread::spawn(move || apply_notes(&handle, true));
+            }
             install_tray(app.handle())?;
             emit_state(app.handle());
 
@@ -109,6 +136,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             begin_padlock,
             begin_notes_lock,
+            begin_drag,
             begin_resize,
             open_menu,
             return_to_app,
@@ -116,6 +144,7 @@ pub fn run() {
             set_guide,
             pick_guide,
             reload_guide,
+            forget_guide,
             step_slide,
             set_notes,
             notes_ready,
@@ -137,7 +166,7 @@ fn build_square(app: &AppHandle) -> Result<WebviewWindow, tauri::Error> {
         .visible(false)
         .skip_taskbar(false)
         .always_on_top(false)
-        .inner_size(288.0, 288.0)
+        .inner_size(360.0, 360.0)
         .build()
 }
 
@@ -146,6 +175,7 @@ fn bind_square_focus(app: &AppHandle, square: &WebviewWindow) {
     square.on_window_event(move |event| match event {
         WindowEvent::Focused(true) => on_square_focused(&handle),
         WindowEvent::Focused(false) => on_square_blurred(&handle),
+        WindowEvent::Moved(_) | WindowEvent::Resized(_) => capture_layout(&handle),
         _ => {}
     });
 }
@@ -240,46 +270,48 @@ fn tick(app: &AppHandle) {
         let mut model = held.lock().unwrap_or_else(|poison| poison.into_inner());
         model.tick = model.tick.wrapping_add(1);
         follow = model.tick % 16 == 0;
-        if model.armed {
+        let mut skip_front = false;
+        if model.lock_press {
             let dx = cursor.0 - model.press_cursor.0;
             let dy = cursor.1 - model.press_cursor.1;
             let scale = model.press_scale.max(1.0);
             let moved = ((dx * dx + dy * dy) as f64) > (DRAG_PX * scale).powi(2);
-            let notes_drag = model.drag_label == NOTES;
-            if notes_drag && model.notes_press_locked {
-                if !button_down {
-                    model.armed = false;
-                    model.dragging = false;
-                    model.notes_locked = false;
-                    notes_lock_sync = Some(false);
-                }
-            } else {
-                if moved && !model.dragging {
-                    model.dragging = true;
-                    if !notes_drag {
-                        effects.extend(model.machine.on(Event::DragBegan));
-                    }
-                }
-                if !button_down {
-                    model.armed = false;
-                    if model.dragging {
-                        model.dragging = false;
-                        if notes_drag {
-                            model.notes_locked = true;
-                            notes_lock_sync = Some(true);
-                        } else {
-                            effects.extend(model.machine.on(Event::DragEnded));
-                        }
-                    } else if notes_drag {
+            if !button_down {
+                let notes_lock = model.drag_label == NOTES;
+                model.lock_press = false;
+                if !moved {
+                    skip_front = true;
+                    if notes_lock {
                         model.notes_locked = !model.notes_locked;
                         notes_lock_sync = Some(model.notes_locked);
                     } else {
                         effects.extend(model.machine.on(Event::ShortClick));
                     }
-                } else if model.dragging {
-                    move_label = model.drag_label.clone();
-                    move_to = Some((model.press_window.0 + dx, model.press_window.1 + dy));
                 }
+            }
+        } else if model.armed {
+            let dx = cursor.0 - model.press_cursor.0;
+            let dy = cursor.1 - model.press_cursor.1;
+            let scale = model.press_scale.max(1.0);
+            let moved = ((dx * dx + dy * dy) as f64) > (DRAG_PX * scale).powi(2);
+            let notes_drag = model.drag_label == NOTES;
+            if moved && !model.dragging {
+                model.dragging = true;
+                if !notes_drag {
+                    effects.extend(model.machine.on(Event::DragBegan));
+                }
+            }
+            if !button_down {
+                model.armed = false;
+                if model.dragging {
+                    model.dragging = false;
+                    if !notes_drag {
+                        effects.extend(model.machine.on(Event::DragEnded));
+                    }
+                }
+            } else if model.dragging {
+                move_label = model.drag_label.clone();
+                move_to = Some((model.press_window.0 + dx, model.press_window.1 + dy));
             }
         }
         if let Some(edge) = model.resize_edge.clone() {
@@ -300,13 +332,25 @@ fn tick(app: &AppHandle) {
                 ));
             }
         }
-        if model.tick % 8 == 0
+        if !skip_front
+            && model.tick % 8 == 0
             && model.machine.phase != Phase::Menu
             && !model.armed
+            && !model.lock_press
             && !model.notes_creating
             && model.resize_edge.is_none()
         {
             effects.extend(model.machine.on(Event::Front(front)));
+        }
+        if !skip_front
+            && front == Front::Client
+            && model.notes_open
+            && !model.notes_locked
+            && !model.armed
+            && !model.lock_press
+        {
+            model.notes_locked = true;
+            notes_lock_sync = Some(true);
         }
     }
     if let Some((x, y)) = move_to {
@@ -345,6 +389,11 @@ fn tick(app: &AppHandle) {
     apply(app, effects);
     if let Some(locked) = notes_lock_sync {
         sync_notes_lock(app, locked);
+        if !locked {
+            if let Some(notes) = app.get_webview_window(NOTES) {
+                let _ = notes.set_focus();
+            }
+        }
     }
     if front == Front::Notes {
         keep_square_with_notes(app);
@@ -435,14 +484,14 @@ fn follow_campaign(app: &AppHandle) {
             return;
         }
         model.campaign_sent = true;
-        (model.opacity, model.progress.clone(), changed)
+        (model.progress.clone(), changed)
     };
-    if snapshot.2 {
-        if let Err(error) = settings::store(snapshot.0, &snapshot.1) {
+    if snapshot.1 {
+        if let Err(error) = persist_settings(app) {
             eprintln!("écriture du suivi : {error}");
         }
     }
-    emit_campaign(app, &snapshot.1);
+    emit_campaign(app, &snapshot.0);
     emit_slide(app);
 }
 
@@ -644,20 +693,16 @@ fn arm_padlock(app: &AppHandle) {
     let Some(square) = app.get_webview_window(SQUARE) else {
         return;
     };
-    let Ok(position) = square.outer_position() else {
-        return;
-    };
     let scale = square.scale_factor().unwrap_or(1.0);
     let held = models(app);
     let mut model = held.lock().unwrap_or_else(|poison| poison.into_inner());
-    if model.machine.phase == Phase::Menu || model.armed {
+    if model.machine.phase == Phase::Menu || model.armed || model.lock_press {
         return;
     }
-    model.armed = true;
+    model.lock_press = true;
     model.dragging = false;
     model.drag_label = SQUARE.to_string();
     model.press_cursor = win::cursor_pos();
-    model.press_window = (position.x, position.y);
     model.press_scale = scale;
 }
 
@@ -672,19 +717,51 @@ fn arm_notes_lock(app: &AppHandle) {
     let Some(notes) = app.get_webview_window(NOTES) else {
         return;
     };
-    let Ok(position) = notes.outer_position() else {
-        return;
-    };
     let scale = notes.scale_factor().unwrap_or(1.0);
     let held = models(app);
     let mut model = held.lock().unwrap_or_else(|poison| poison.into_inner());
-    if !model.notes_open || model.machine.phase == Phase::Menu || model.armed {
+    if !model.notes_open || model.machine.phase == Phase::Menu || model.armed || model.lock_press {
+        return;
+    }
+    model.lock_press = true;
+    model.dragging = false;
+    model.drag_label = NOTES.to_string();
+    model.press_cursor = win::cursor_pos();
+    model.press_scale = scale;
+}
+
+#[tauri::command]
+fn begin_drag(app: AppHandle, target: Option<String>) -> Result<(), String> {
+    let label = match target.as_deref() {
+        Some(NOTES) => NOTES.to_string(),
+        _ => SQUARE.to_string(),
+    };
+    app.clone()
+        .run_on_main_thread(move || arm_drag(&app, &label))
+        .map_err(|error| error.to_string())
+}
+
+fn arm_drag(app: &AppHandle, label: &str) {
+    let Some(window) = app.get_webview_window(label) else {
+        return;
+    };
+    let Ok(position) = window.outer_position() else {
+        return;
+    };
+    let scale = window.scale_factor().unwrap_or(1.0);
+    let held = models(app);
+    let mut model = held.lock().unwrap_or_else(|poison| poison.into_inner());
+    let allowed = if label == NOTES {
+        model.notes_open && !model.notes_locked && model.machine.phase != Phase::Menu
+    } else {
+        model.machine.phase == Phase::Unlocked
+    };
+    if !allowed || model.armed || model.lock_press {
         return;
     }
     model.armed = true;
     model.dragging = false;
-    model.notes_press_locked = model.notes_locked;
-    model.drag_label = NOTES.to_string();
+    model.drag_label = label.to_string();
     model.press_cursor = win::cursor_pos();
     model.press_window = (position.x, position.y);
     model.press_scale = scale;
@@ -834,6 +911,7 @@ fn pick_guide(app: AppHandle) -> Result<bool, String> {
         return Ok(false);
     };
     load_guide_dir(&app, dir)?;
+    persist_settings(&app)?;
     Ok(true)
 }
 
@@ -847,7 +925,31 @@ fn reload_guide(app: AppHandle) -> Result<(), String> {
             .clone()
             .ok_or_else(|| "aucun guide chargé".to_string())?
     };
-    load_guide_dir(&app, dir)
+    match load_guide_dir(&app, dir) {
+        Ok(()) => Ok(()),
+        Err(error) => {
+            {
+                let held = models(&app);
+                let mut model = held.lock().unwrap_or_else(|poison| poison.into_inner());
+                model.guide_error = Some(error.clone());
+            }
+            emit_guide_place(&app);
+            Err(error)
+        }
+    }
+}
+
+#[tauri::command]
+fn forget_guide(app: AppHandle) -> Result<(), String> {
+    {
+        let held = models(&app);
+        let mut model = held.lock().unwrap_or_else(|poison| poison.into_inner());
+        model.guide_dir = None;
+        model.guide_error = None;
+    }
+    persist_settings(&app)?;
+    emit_guide_place(&app);
+    Ok(())
 }
 
 #[tauri::command]
@@ -912,6 +1014,7 @@ fn apply_notes(app: &AppHandle, open: bool) {
     if open {
         sync_notes_lock(app, true);
     }
+    schedule_layout_save(app);
 }
 
 fn store_guide(app: &AppHandle, guide: guide::Guide, dir: Option<std::path::PathBuf>) {
@@ -922,10 +1025,12 @@ fn store_guide(app: &AppHandle, guide: guide::Guide, dir: Option<std::path::Path
         if dir.is_some() {
             model.guide_dir = dir;
         }
+        model.guide_error = None;
         model.zone_key.clear();
     }
     emit_guide(app, true);
     emit_slide(app);
+    emit_guide_place(app);
 }
 
 fn load_guide_dir(app: &AppHandle, dir: std::path::PathBuf) -> Result<(), String> {
@@ -1056,7 +1161,18 @@ fn open_notes_window(app: &AppHandle) -> Result<(), String> {
     let fresh = app.get_webview_window(NOTES).is_none();
     ensure_notes(app)?;
     if fresh {
-        place_notes_left(app);
+        let frame = {
+            let held = models(app);
+            let model = held.lock().unwrap_or_else(|poison| poison.into_inner());
+            model.notes_frame.clone()
+        };
+        if let Some(frame) = frame {
+            if let Some(notes) = app.get_webview_window(NOTES) {
+                apply_frame_notes(&notes, &frame);
+            }
+        } else {
+            place_notes_left(app);
+        }
     }
     if let Some(notes) = app.get_webview_window(NOTES) {
         show_without_stealing_focus(&notes);
@@ -1163,7 +1279,7 @@ fn ensure_notes(app: &AppHandle) -> Result<(), String> {
     }
     let built = WebviewWindowBuilder::new(app, NOTES, WebviewUrl::App("notes.html".into()))
         .title("Texte")
-        .inner_size(320.0, 400.0)
+        .inner_size(400.0, 500.0)
         .min_inner_size(220.0, 220.0)
         .resizable(false)
         .decorations(false)
@@ -1180,11 +1296,13 @@ fn ensure_notes(app: &AppHandle) -> Result<(), String> {
     }
     let notes = built.map_err(|error| error.to_string())?;
     let handle = app.clone();
-    notes.on_window_event(move |event| {
-        if let WindowEvent::CloseRequested { api, .. } = event {
+    notes.on_window_event(move |event| match event {
+        WindowEvent::CloseRequested { api, .. } => {
             api.prevent_close();
             close_notes(&handle);
         }
+        WindowEvent::Moved(_) | WindowEvent::Resized(_) => capture_layout(&handle),
+        _ => {}
     });
     Ok(())
 }
@@ -1197,6 +1315,7 @@ fn close_notes(app: &AppHandle) {
     }
     notes_follow(app, false, false);
     emit_notes(app, false);
+    schedule_layout_save(app);
 }
 
 fn place_notes_left(app: &AppHandle) {
@@ -1288,15 +1407,159 @@ fn emit_notes(app: &AppHandle, open: bool) {
 #[tauri::command]
 fn set_opacity(app: AppHandle, opacity: f64) -> Result<(), String> {
     let value = settings::clamp_opacity(opacity);
-    let progress = {
+    {
         let held = models(&app);
         let mut model = held.lock().unwrap_or_else(|poison| poison.into_inner());
         model.opacity = value;
-        model.progress.clone()
-    };
-    settings::store(value, &progress)?;
+    }
+    persist_settings(&app)?;
     emit_opacity(&app, value);
     Ok(())
+}
+
+fn persist_settings(app: &AppHandle) -> Result<(), String> {
+    let (opacity, progress, guide_dir, square, notes, notes_open) = {
+        let held = models(app);
+        let model = held.lock().unwrap_or_else(|poison| poison.into_inner());
+        (
+            model.opacity,
+            model.progress.clone(),
+            model.guide_dir.clone(),
+            model.square_frame.clone(),
+            model.notes_frame.clone(),
+            model.notes_open,
+        )
+    };
+    settings::store(
+        opacity,
+        &progress,
+        guide_dir.as_deref(),
+        square.as_ref(),
+        notes.as_ref(),
+        notes_open,
+    )
+}
+
+fn frame_of(window: &WebviewWindow) -> Option<settings::Frame> {
+    if !window.is_visible().unwrap_or(false) {
+        return None;
+    }
+    let position = window.outer_position().ok()?;
+    let size = window.outer_size().ok()?;
+    let frame = settings::Frame {
+        x: position.x,
+        y: position.y,
+        width: size.width,
+        height: size.height,
+    };
+    if frame.width < 80 || frame.height < 80 {
+        None
+    } else {
+        Some(frame)
+    }
+}
+
+fn capture_layout(app: &AppHandle) {
+    let square = app.get_webview_window(SQUARE).and_then(|window| frame_of(&window));
+    let notes = app.get_webview_window(NOTES).and_then(|window| frame_of(&window));
+    {
+        let held = models(app);
+        let mut model = held.lock().unwrap_or_else(|poison| poison.into_inner());
+        if let Some(frame) = square {
+            model.square_frame = Some(frame);
+        }
+        if let Some(frame) = notes {
+            model.notes_frame = Some(frame);
+        }
+    }
+    schedule_layout_save(app);
+}
+
+fn schedule_layout_save(app: &AppHandle) {
+    let ticket = LAYOUT_TICKET.fetch_add(1, Ordering::Relaxed) + 1;
+    let app = app.clone();
+    std::thread::spawn(move || {
+        std::thread::sleep(Duration::from_millis(400));
+        if LAYOUT_TICKET.load(Ordering::Relaxed) != ticket {
+            return;
+        }
+        if let Err(error) = persist_settings(&app) {
+            eprintln!("écriture de la disposition : {error}");
+        }
+    });
+}
+
+fn apply_frame_square(window: &WebviewWindow, frame: &settings::Frame) {
+    let _ = window.set_position(PhysicalPosition::new(frame.x, frame.y));
+    let _ = window.set_size(PhysicalSize::new(frame.width, frame.height));
+}
+
+fn apply_frame_notes(window: &WebviewWindow, frame: &settings::Frame) {
+    if let Ok(hwnd) = window.hwnd() {
+        win::size_no_activate(
+            hwnd.0 as isize,
+            frame.x,
+            frame.y,
+            frame.width as i32,
+            frame.height as i32,
+        );
+    }
+}
+
+fn restore_saved_guide(app: &AppHandle) {
+    let dir = {
+        let held = models(app);
+        let model = held.lock().unwrap_or_else(|poison| poison.into_inner());
+        model.guide_dir.clone()
+    };
+    let Some(dir) = dir else {
+        return;
+    };
+    if !dir.is_dir() {
+        {
+            let held = models(app);
+            let mut model = held.lock().unwrap_or_else(|poison| poison.into_inner());
+            model.guide_dir = None;
+            model.guide_error = None;
+        }
+        if let Err(error) = persist_settings(app) {
+            eprintln!("oubli du guide disparu : {error}");
+        }
+        return;
+    }
+    if let Err(error) = load_guide_dir(app, dir) {
+        eprintln!("guide retenu : {error}");
+        {
+            let held = models(app);
+            let mut model = held.lock().unwrap_or_else(|poison| poison.into_inner());
+            model.guide_error = Some(error);
+        }
+    }
+}
+
+#[derive(Clone, serde::Serialize)]
+struct GuidePlace {
+    name: Option<String>,
+    error: Option<String>,
+}
+
+fn guide_place(app: &AppHandle) -> GuidePlace {
+    let held = models(app);
+    let model = held.lock().unwrap_or_else(|poison| poison.into_inner());
+    let name = model.guide_dir.as_ref().and_then(|path| {
+        path.file_name()
+            .map(|name| name.to_string_lossy().into_owned())
+    });
+    GuidePlace {
+        name,
+        error: model.guide_error.clone(),
+    }
+}
+
+fn emit_guide_place(app: &AppHandle) {
+    if let Some(menu) = app.get_webview_window(MENU) {
+        let _ = menu.emit("guide-place", guide_place(app));
+    }
 }
 
 #[tauri::command]
@@ -1404,8 +1667,8 @@ fn show_menu(app: &AppHandle) -> Result<(), tauri::Error> {
     }
     let menu = WebviewWindowBuilder::new(app, MENU, WebviewUrl::App("menu.html".into()))
         .title("Campain Helper")
-        .inner_size(960.0, 640.0)
-        .min_inner_size(640.0, 480.0)
+        .inner_size(MENU_WIDTH, MENU_HEIGHT)
+        .min_inner_size(360.0, 280.0)
         .resizable(true)
         .decorations(true)
         .always_on_top(false)
@@ -1438,6 +1701,7 @@ fn emit_menu_state(app: &AppHandle) {
     drop(model);
     emit_opacity(app, opacity);
     emit_notes(app, open);
+    emit_guide_place(app);
 }
 
 fn position_menu(app: &AppHandle, menu: &WebviewWindow) -> Result<(), tauri::Error> {
@@ -1451,8 +1715,8 @@ fn position_menu(app: &AppHandle, menu: &WebviewWindow) -> Result<(), tauri::Err
         return Ok(());
     };
     let scale = monitor.scale_factor();
-    let width = 960.0;
-    let height = 640.0;
+    let width = MENU_WIDTH;
+    let height = MENU_HEIGHT;
     let monitor_x = monitor.position().x as f64 / scale;
     let monitor_y = monitor.position().y as f64 / scale;
     let monitor_w = monitor.size().width as f64 / scale;
@@ -1493,7 +1757,7 @@ fn place_on_client(app: &AppHandle, square: &WebviewWindow, apply_size: bool) {
 fn place_on_monitor(square: &WebviewWindow, monitor: &tauri::Monitor, apply_size: bool) {
     let scale = monitor.scale_factor();
     let logical_width = monitor.size().width as f64 / scale;
-    let side = (logical_width * 0.15).round().max(160.0);
+    let side = (logical_width * 0.15 * 1.25).round().max(160.0);
     let width = if apply_size {
         side
     } else {
