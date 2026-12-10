@@ -47,35 +47,42 @@ Le fichier est [`poe_campain_helper.exe`](src-tauri/target/release/poe_campain_h
 
 [Télécharger poe_campain_helper.exe](https://github.com/Griiods/poe_campain_helper/raw/main/src-tauri/target/release/poe_campain_helper.exe)
 
-Windows seulement. L'exe n'est pas signé, donc Windows peut afficher un avertissement à la première ouverture. C'est le fichier produit par la compilation. Le reste du dossier de compilation reste hors du dépôt.
+Windows seulement. L'exe n'est pas signé, donc Windows peut afficher un avertissement à la première ouverture.
 
-Le plein écran exclusif a l'habitude de couvrir les fenêtres posées au-dessus. Le mode fenêtré, ou le plein écran fenêtré, laisse le carré visible. C'est la limite habituelle de ce genre de fenêtre, pas un essai mesuré ici.
+Votre client de Path of Exile 2 doit être en mode Plein écran fenêtré pour que l'application puisse être au premier plan.
 
 ## Mode d'emploi
 
-### Ouvrir
+### Lancez l'application
 
-Vous lancez l'exe. Le carré se place au-dessus du client. S'il a déjà une place et une taille enregistrées, il les reprend. Il démarre verrouillé.
+En double-cliquant sur l'exécutable, vous lancez l'application. Elle se place en haut à droite, et vous êtes libre de la déplacer. Les positions des deux volets sont enregistrées et reprises d'une utilisation à l'autre. L'application démarre verrouillée, aussi vous devrez d'abord cliquer sur le cadenas.
 
 ### Le cadenas
 
-Verrouillé, le cadenas est fermé. La souris traverse le carré et va au jeu. Le seul clic qui reste sur l'app est celui du cadenas.
+Deux icônes différentes matérialisent l'état de l'application : verrouillé et déverrouillé.
 
-Un clic l'ouvre. Le cadenas dessiné s'ouvre aussi. Vous pouvez alors déplacer la fenêtre par la barre du haut, et la redimensionner par les bords. Le bouton pour charger un guide, les flèches du carrousel, le menu et la fermeture répondent dans cet état.
+<p>
+  <img src="docs/images/padlock-locked.svg" width="48" alt="Cadenas fermé">
+  <img src="docs/images/padlock-unlocked.svg" width="48" alt="Cadenas ouvert">
+</p>
 
-Un second clic sur le cadenas, ou un clic dans la fenêtre de Path of Exile, referme le verrou.
+Un clic permet de basculer d'un état à l'autre. Vous pouvez alors modifier la fenêtre, la déplacer, la redimensionner. Une fois déverrouillée, les boutons de l'application répondent. Verrouillée, seul le cadenas répond.
 
-### Le volet de texte
+Une fois vos modifications terminées, un clic dans Path of Exile 2 verrouille automatiquement l'application. Vous pouvez aussi cliquer sur le cadenas.
 
-Dans le menu, « Détacher le texte » ouvre un second cadre. L'onglet Zone suit l'endroit où vous êtes. Général garde le reste du guide. Le volet a son propre cadenas.
+### Le volet texte
 
-Verrouillé, les deux onglets passent au gris, et les clics traversent, sauf son cadenas. Déverrouillé, vous faites défiler le texte, vous changez d'onglet, vous déplacez le volet par sa barre du haut, et vous pouvez le fermer.
+Le troisième bouton en partant de la gauche ouvre une seconde fenêtre, avec les textes associés à la carte où vous vous trouvez. Ces textes peuvent contenir des recommandations, des conseils, et d'autres informations utiles sur les quêtes de la carte en cours, les détails, et les éléments à ne pas laisser de côté pendant la campagne. Ce volet a son propre cadenas, qui suit le même comportement que celui du volet principal.
 
-### Le guide
+<img src="docs/images/icon-text.svg" width="48" alt="Troisième bouton : ouvrir le volet de texte">
 
-Le menu, « Charger un guide », vous fait choisir un fichier JSON. L'app retient le dossier qui le contient, et elle le relit au lancement suivant. « Recharger » relit ce dossier. « Oublier ce dossier » le lâche.
+Verrouillé, les deux onglets passent au gris. Déverrouillé, vous pouvez faire défiler le texte, changer d'onglet, déplacer le volet par sa barre du haut, et le fermer.
 
-Le même menu règle l'opacité du fond. « Retour vers l'app » revient au carré.
+### Le menu de l'application
+
+Le bouton pour charger le guide ouvre le menu de l'application. Le deuxième bouton à partir de la gauche ouvre le même menu quand un guide est déjà chargé. « Charger un guide » vous permet de sélectionner le guide que vous souhaitez suivre, un fichier au format JSON.
+
+Le même menu vous permet de régler l'opacité du fond. « Retour vers l'app » revient au volet principal.
 
 ### Ce qui reste
 
@@ -83,4 +90,4 @@ D'un lancement à l'autre, l'app garde l'opacité, le dossier du guide, la place
 
 ## Guides
 
-Les JSON de `data/guides` sont là pour votre usage, dans ce dépôt privé. L'exécutable ne les embarque pas. Une version donnée à quelqu'un d'autre serait le programme seul : chacun apporte son propre dossier de guide.
+Mon bon youpingre ces petit guides sont privés, ne les partage surtout pas. Ils seront purgés de la version officielle si je la release un jour ... Tu peux les trouevr dans [`data/guides`](data/guides).

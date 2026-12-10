@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Volet de texte">
+  <rect width="64" height="64" rx="16" fill="#e7e2d8"/>
+  <g transform="translate(16 16) scale(1.333)" fill="none" stroke="#1c1915" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 6h12M6 12h12M6 18h8"/>
+  </g>
+</svg>
