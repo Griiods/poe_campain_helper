@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campain Helper</title>
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+  <body data-phase="locked" data-guide="off" data-notes="closed">
+    <div class="panel">
+      <button id="padlock" class="chrome" type="button" aria-label="Verrou">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="5" y="11" width="14" height="9" rx="1.5"></rect>
+          <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
+        </svg>
+      </button>
+      <button id="open-text" class="chrome" type="button" aria-label="Texte">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6h12M6 12h12M6 18h8"></path>
+        </svg>
+      </button>
+      <button id="prev" class="arrow chrome" type="button" aria-label="Précédent" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14 6l-6 6 6 6"></path>
+        </svg>
+      </button>
+      <button id="next" class="arrow chrome" type="button" aria-label="Suivant" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M10 6l6 6-6 6"></path>
+        </svg>
+      </button>
+      <button id="load-square" type="button">Charger un guide</button>
+      <button id="open-menu" class="chrome" type="button" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 7h14M5 12h14M5 17h14"></path>
+        </svg>
+      </button>
+      <button id="close-app" class="chrome" type="button" aria-label="Fermer">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 7l10 10M17 7L7 17"></path>
+        </svg>
+      </button>
+      <div id="layout-frame">
+        <img id="layout" alt="" referrerpolicy="no-referrer" hidden />
+      </div>
+      <p id="layout-label" hidden></p>
+      <div id="layout-text" hidden></div>
+      <div id="dots"></div>
+      <div class="edge n" data-edge="n"></div>
+      <div class="edge s" data-edge="s"></div>
+      <div class="edge e" data-edge="e"></div>
+      <div class="edge w" data-edge="w"></div>
+      <div class="edge nw" data-edge="nw"></div>
+      <div class="edge ne" data-edge="ne"></div>
+      <div class="edge sw" data-edge="sw"></div>
+      <div class="edge se" data-edge="se"></div>
+      <p class="where" id="where">
+        <span id="zone-name"></span>
+        <span id="char-level">Lvl unknown</span>
+      </p>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,441 @@
+:root {
+  --opacity: 0.2;
+  color-scheme: dark;
+  font-family: "Segoe UI", sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+}
+
+.panel {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: rgb(18 22 26 / var(--opacity));
+  border: 1px solid rgb(232 228 220 / 0.35);
+  border-radius: 12px;
+}
+
+.chrome {
+  position: absolute;
+  z-index: 5;
+  top: 8px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: #e7e2d8;
+  color: #1c1915;
+  cursor: pointer;
+}
+
+.chrome svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#padlock {
+  left: 8px;
+}
+
+#open-menu {
+  left: 44px;
+  display: none;
+}
+
+#open-text {
+  left: 80px;
+  display: none;
+}
+
+body[data-phase="unlocked"][data-guide="on"][data-notes="closed"] #open-text {
+  display: grid;
+}
+
+#prev[hidden],
+#next[hidden] {
+  display: none;
+}
+
+#prev {
+  right: 80px;
+}
+
+#next {
+  right: 44px;
+}
+
+#load-square {
+  display: none;
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 50%;
+  height: 48px;
+  margin-top: -24px;
+  border: 0;
+  border-radius: 10px;
+  background: #e7e2d8;
+  color: #1c1915;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+body[data-guide="off"] #load-square {
+  display: block;
+}
+
+#dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 26px;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  pointer-events: none;
+}
+
+#dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgb(232 228 220 / 0.35);
+}
+
+#dots i[data-on="true"] {
+  background: rgb(232 228 220 / 0.9);
+}
+
+.edge {
+  display: none;
+  position: absolute;
+  z-index: 4;
+}
+
+body[data-phase="unlocked"] .edge {
+  display: block;
+}
+
+.edge.n {
+  top: 0;
+  right: 18px;
+  left: 18px;
+  height: 14px;
+  cursor: ns-resize;
+}
+
+.edge.s {
+  right: 18px;
+  bottom: 0;
+  left: 18px;
+  height: 14px;
+  cursor: ns-resize;
+}
+
+.edge.e {
+  top: 18px;
+  right: 0;
+  bottom: 18px;
+  width: 14px;
+  cursor: ew-resize;
+}
+
+.edge.w {
+  top: 18px;
+  bottom: 18px;
+  left: 0;
+  width: 14px;
+  cursor: ew-resize;
+}
+
+.edge.nw,
+.edge.ne,
+.edge.sw,
+.edge.se {
+  width: 18px;
+  height: 18px;
+}
+
+.edge.nw {
+  top: 0;
+  left: 0;
+  cursor: nwse-resize;
+}
+
+.edge.ne {
+  top: 0;
+  right: 0;
+  cursor: nesw-resize;
+}
+
+.edge.sw {
+  bottom: 0;
+  left: 0;
+  cursor: nesw-resize;
+}
+
+.edge.se {
+  right: 0;
+  bottom: 0;
+  cursor: nwse-resize;
+}
+
+.tabs {
+  position: absolute;
+  z-index: 5;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  gap: 6px;
+}
+
+.tabs button {
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 10px;
+  background: #e7e2d8;
+  color: #1c1915;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.tabs button[data-on="false"] {
+  opacity: 0.55;
+}
+
+body[data-view="notes"] .tabs {
+  left: 48px;
+}
+
+#notes-drag {
+  position: absolute;
+  z-index: 5;
+  top: 8px;
+  left: 176px;
+  right: 48px;
+  height: 32px;
+  cursor: grab;
+}
+
+body[data-view="notes"] #notes-drag {
+  left: 216px;
+}
+
+body[data-view="notes"][data-phase="locked"] .tabs button,
+body[data-view="notes"][data-phase="locked"] #close-notes,
+body[data-view="notes"][data-phase="locked"] #notes-drag {
+  pointer-events: none;
+}
+
+body[data-view="notes"][data-phase="locked"] #close-notes {
+  opacity: 0.45;
+}
+
+#close-notes {
+  right: 8px;
+}
+
+.notes img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 6px 0;
+}
+
+.notes p,
+.notes ul {
+  margin: 0 0 8px;
+}
+
+#close-app {
+  right: 8px;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+body[data-phase="unlocked"] #open-menu {
+  display: grid;
+}
+
+body[data-phase="unlocked"] #close-app {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+#layout-frame {
+  position: absolute;
+  top: 48px;
+  right: 12px;
+  bottom: 36px;
+  left: 12px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#layout {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+#layout[hidden] {
+  display: none;
+}
+
+#layout-label {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 42px;
+  margin: 0;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.2;
+  color: rgb(232 228 220 / 0.9);
+  pointer-events: none;
+}
+
+#layout-text {
+  position: absolute;
+  top: 48px;
+  right: 12px;
+  bottom: 36px;
+  left: 12px;
+  overflow: auto;
+  white-space: pre-wrap;
+  font-size: 12px;
+  line-height: 1.35;
+  color: rgb(232 228 220 / 0.9);
+  pointer-events: none;
+}
+
+body[data-phase="unlocked"] #layout-text {
+  pointer-events: auto;
+}
+
+.where {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 8px;
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  line-height: 1.2;
+  color: rgb(232 228 220 / 0.78);
+  pointer-events: none;
+}
+
+.where[hidden] {
+  display: none;
+}
+
+#zone-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#char-level {
+  flex: none;
+}
+
+body[data-view="notes"][data-phase="unlocked"] .edge {
+  display: block;
+}
+
+.notes {
+  position: absolute;
+  top: 48px;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  overflow: auto;
+  padding: 4px 2px;
+  background: rgb(12 14 16 / 0.55);
+  color: rgb(243 239 230 / 0.96);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.menu {
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  background: #171410;
+  color: #f3efe6;
+}
+
+.menu h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.opacity {
+  display: grid;
+  gap: 8px;
+  max-width: 420px;
+}
+
+.opacity input {
+  width: 100%;
+}
+
+.popout {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#guide-status {
+  margin: 0;
+  min-height: 1.2em;
+  font-size: 14px;
+}
+
+#load-guide,
+#reload-guide,
+#back {
+  align-self: flex-end;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #e7e2d8;
+  color: #1c1915;
+  font: inherit;
+  cursor: pointer;
+}
+
+#back {
+  margin-top: auto;
+}

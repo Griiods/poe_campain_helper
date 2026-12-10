@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Texte</title>
+    <script type="module" src="/src/notes.ts" defer></script>
+  </head>
+  <body data-view="notes" data-phase="locked">
+    <div class="panel">
+      <button id="padlock" class="chrome" type="button" aria-label="Verrou">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="5" y="11" width="14" height="9" rx="1.5"></rect>
+          <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
+        </svg>
+      </button>
+      <div class="tabs">
+        <button type="button" data-tab="zone" data-on="true">Zone</button>
+        <button type="button" data-tab="general" data-on="false">Général</button>
+      </div>
+      <div id="notes-drag"></div>
+      <button id="close-notes" class="chrome" type="button" aria-label="Fermer">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 7l10 10M17 7L7 17"></path>
+        </svg>
+      </button>
+      <div class="notes">
+        <div id="notes-zone"><p>Chargement…</p></div>
+        <div id="notes-general" hidden></div>
+      </div>
+      <div class="edge n" data-edge="n"></div>
+      <div class="edge s" data-edge="s"></div>
+      <div class="edge e" data-edge="e"></div>
+      <div class="edge w" data-edge="w"></div>
+      <div class="edge nw" data-edge="nw"></div>
+      <div class="edge ne" data-edge="ne"></div>
+      <div class="edge sw" data-edge="sw"></div>
+      <div class="edge se" data-edge="se"></div>
+    </div>
+  </body>
+</html>

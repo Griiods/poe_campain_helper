@@ -1,0 +1,691 @@
+{
+  "source": {
+    "url": "https://mobalytics.gg/poe-2/guides/campaign-layout-act-4",
+    "title": "PoE 2 Campaign Layout Guide: Act 4",
+    "author": "Lolcohol",
+    "author_url": "https://mobalytics.gg/poe-2/profile/lolcohol/guides",
+    "updated": "2025-12-08",
+    "description": "Looking to speed through the PoE 2 Campaign? Or maybe you're lost in a zone? Check out this guide to learn the layouts of the campaign maps.",
+    "scraped_at": "2026-12-10",
+    "attribution": "Texte et schémas : Lolcohol sur Mobalytics, analyse de layouts par le Campaign Codex. Copie locale."
+  },
+  "act": 4,
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "kind": "general",
+      "names": [],
+      "slides": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Act 4 is unusual in that the areas can be completed in any order. This layout guide will take you through each zone in this Act with some suggested routes, as well as a suggested order for both 100% and Speedruns."
+        },
+        {
+          "type": "paragraph",
+          "text": "These layouts are very generic guidelines and don't go into the hyper-specific details that you can find in the Campaign Codex Discord, and in the links that will be provided in each specific zone."
+        },
+        {
+          "type": "paragraph",
+          "text": "A big thank you to everyone in the Campaign Codex who helped collect images, spend time to make discoveries and contribute to this ongoing project, especially [CrimsonCasts](https://www.twitch.tv/crimsoncasts), who contributed a ton of information for this Act 4 guide, [GuyThatDies](https://www.twitch.tv/guythatdies_), [Lundburgerr](https://www.twitch.tv/lundburgerr) , [Angormus](https://www.twitch.tv/angormus) , [FireMCG](https://www.youtube.com/@fireMCG) for their continued layout analysis and discoveries and Arko for many of the layout images used in this Act 4 guide. If you'd like to join the Discord to get involved with the PoE 2 speedrunning community, you can click the link here: [Campaign Codex Discord](https://discord.gg/Jdd8589DBy)"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Previous Act Guides"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "[Campaign Layout Guide: Act 1](https://mobalytics.gg/poe-2/guides/campaign-layout-act-1)",
+            "[Campaign Layout Guide: Act 2](https://mobalytics.gg/poe-2/guides/campaign-layout-act-2)",
+            "[Campaign Layout Guide: Act 3](https://mobalytics.gg/poe-2/profile/8d7fc664-ef51-4726-86f5-f4bb4faf5236/guides/d285b8c6-eef0-4b94-9b11-7ab19809c89d)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act-4-suggested-progression",
+      "title": "Act 4 Suggested Progression",
+      "kind": "general",
+      "names": [],
+      "slides": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "100% Runs (League Start)"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Kedge Bay + Journey's End (might be better to do earlier since this now grants +2 Weapon Set Skill Points). Previously: Isle of Kin",
+            "Eye of Hinekora",
+            "Whakapanu + Singing Caverns, Shrike Island, Abandoned Prison + Solitary Confinement",
+            "Arastas",
+            "Ngakanu"
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Speedruns or any% Runs"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Whakapanu + Singing Caverns, Shrike Island, Abandoned Prison + Solitary Confinement (in any order)",
+            "Arastas",
+            "Ngakanu"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Big thanks to lundburgerr for sharing this suggested routing!"
+        }
+      ]
+    },
+    {
+      "id": "isle-of-kin",
+      "title": "Isle of Kin",
+      "kind": "zone",
+      "names": [
+        "Isle of Kin"
+      ],
+      "slides": [
+        {
+          "name": "Isle of Kin",
+          "image": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-01-Isle_of_Kin.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "After leaving the dock, head in the opposite direction. If you hit a wall, follow that wall that takes you in the direction opposite of the exit. This area also contains the Primal Arena with a boss that can be defeated for a Book of Specialisation."
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-01-Isle_of_Kin.png",
+          "role": "layout"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Goals"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Find the Primal Arena, which is often situated at the far end of the area along the back wall and defeat the boss for a Book of Specialisation CHANGED IN 0.4 THIS IS NOW GRANTED BY COMPLETING DARK MISTS IN JOURNEY'S END",
+            "Locate the entrance to Volcanic Warrens, which is located on the far end of the area along the wall furthest from the start"
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Optional Points of Interest"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Beast Pen: Defeating the beasts grants an Uncut Skill and Support Gem",
+            "Wrecked Boat: Contains a Torn Map Piece"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "volcanic-warrens",
+      "title": "Volcanic Warrens",
+      "kind": "zone",
+      "names": [
+        "Volcanic Warrens"
+      ],
+      "slides": [
+        {
+          "name": "Volcanic Warrens",
+          "image": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-02-Volcanic-Warrens.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Volcanic Warrens is a long and winding area, with the Boss spawn on the opposite side of where you enter. This area isn't solved and is fairly easy to get lost in without studying the zone further, but some discovered routes can be seen in the image below"
+        },
+        {
+          "type": "paragraph",
+          "text": "NOTE: In the current 0.3 patch of 0.3, we have to free Matiki here to open the way to Eye of Hinekora, but it has been stated that he will be captured by a different boss each league and may not be found here in 0.4 and future patches."
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-02-Volcanic-Warrens.png",
+          "role": "layout"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Goal"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Defeat the Boss in the area"
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Optional Points of Interest"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Volcanic Nest: Two Rare enemies can be defeated for a Rare Ruby Ring. This room is preceded by a Checkpoint and seems to spawn in line with the entrance",
+            "Shrine Room: There is a room that contains a Shrine in which the player will be attacked by swarms of enemies. Not particularly worth doing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eye-of-hinekora",
+      "title": "Eye of Hinekora",
+      "kind": "zone",
+      "names": [
+        "Eye of Hinekora"
+      ],
+      "slides": [
+        {
+          "name": "Eye of Hinekora",
+          "image": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-10-Eye%20of%20Hinekora.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "This area is a snake-like funnel in which it is fairly hard to get lost. In this zone, there are three challenge rooms that you must complete to progress. After the third challenge room, the zone will split off in two different directions. The one direction will lead you to The Silent Hall, where you can acquire Navali's Gift for a Permanent Buff that grants 5% to Maximum Mana, and the other direction will lead you to the Halls of the Dead"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-10-Eye%20of%20Hinekora.png",
+          "role": "layout"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Goals"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Locate Navali's Gift in the Silent Hall for a permanent buff that grants 5% to Maximum Mana. This is located after area splits off into two directions after the third challenge room",
+            "Locate the entrance to Halls of the Dead"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "halls-of-the-dead",
+      "title": "Halls of the Dead",
+      "kind": "zone",
+      "names": [
+        "Halls of the Dead"
+      ],
+      "slides": [
+        {
+          "name": "Halls of the Dead",
+          "image": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-11-Halls-of-the-Dead.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In this area, you'll need to find the three Hinekora Totems and complete the fights to get Permanent Buffs in the form of Tattoos that grant either Resistances or Attributes before continuing to the end of the area where you will fight Yama the White to gain access to Trial of the Ancestors."
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-11-Halls-of-the-Dead.png",
+          "role": "layout"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Goals"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Hinekora Totems: If you imagine the zone laid out like a 9:16 vertical rectangle, the Totems can be found on the corners of that rectangle. Try entering the zone, hugging the left-hand wall and when you find the first Hinekora Totem, keep hugging that same wall to find the next one",
+            "Defeat Yama the White: Yama can be found by continuing along the imaginary rectangle that you can see in the image above. After defeating him, enter the Trial of the Ancestors to gain another Book of Specialisation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shrike-island",
+      "title": "Shrike Island",
+      "kind": "zone",
+      "names": [
+        "Shrike Island"
+      ],
+      "slides": [
+        {
+          "name": "Shrike Island",
+          "image": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-05-Shrike%20Island.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Shrike Island is an incredibly linear layout that will force you in the correct direction even if you have no idea where you're going. The Boss will be found at the end of the long and winding road."
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-05-Shrike%20Island.png",
+          "role": "layout"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Goal"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Kill the Boss, Scourge of the Skies"
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Optional Points of Interest"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "The Corpse Nest can be found beside a Checkpoint, and inside you can find another Torn Map Piece"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whakapanu-island",
+      "title": "Whakapanu Island",
+      "kind": "zone",
+      "names": [
+        "Whakapanu Island"
+      ],
+      "slides": [
+        {
+          "name": "Whakapanu Island",
+          "image": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-06-Whakapanu_Island.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Whakapanu Island is a completely solved zone, but is also one of the most complex areas to learn. The exit direction can be determined, but requires knowledge of MULTIPLE complex layout tells. You can learn more about this in the Campaign Codex or from [lundburgerr's Whakapanu Island Guide](https://docs.google.com/document/d/e/2PACX-1vR9HqTCBAh23yQGVby1X4LSfZq0NGIQ9xrIFEI25UM1u-rJqy2vM9IB74MUmXxgieSjtqFm5noqJQN1/pub) which both Angormus and CrimsonCasts helped to work on."
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-06-Whakapanu_Island.png",
+          "role": "layout"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Advice from CrimsonCasts: \"Use this area as a way to catch up on XP, because you will end up wandering around\". Hey, at least it's pretty here, right?"
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Goal"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Find the Entrance to the Singing Cavern"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Optional Points of Interest"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Defeat the Great White One: grants a Shark Fin that can be returned for an Uncut Skill Gem. This is currently never worth doing.",
+            "Petrified Pirate: Another Torn Map Piece can be found from a petrified pirate you may stumble upon",
+            "Crabshell Cavern: Contains Clawcrunch, a rare Crab monster that drops an Uncut Support Gem"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "singing-caverns",
+      "title": "Singing Caverns",
+      "kind": "zone",
+      "names": [
+        "Singing Caverns"
+      ],
+      "slides": [
+        {
+          "name": "Singing Caverns",
+          "image": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-07-Singing-Caverns.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "This zone is solved with 4 distinct layouts, but has a fairly simple layout that isn't too hard to understand."
+        },
+        {
+          "type": "paragraph",
+          "text": "The area is laid out in a circular or diamond shape, with the Boss located on the opposite side of the \"square\" to the left or right, or directly opposite and in the middle of the zone."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Beckoning Clam can also be found to get the Humming Pearl which can be returned to Rog for a Rare [Pearlescent Amulet](https://mobalytics.gg/poe-2/database/amulets/pearlescent-amulet). This is often a useful upgrade and is worth seeking out. On the exact opposite side of the Beckoning Clam (almost always) you can find the Egg Cave guarded by a Rare monster which will drop an Uncut Support Gem when defeated"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/game/Art/2DItems/Amulets/Basetypes/PearlescentAmulet.avif",
+          "role": "item"
+        },
+        {
+          "type": "paragraph",
+          "text": "I recommend checking out Lundburgerr's document to get an idea of the various layouts in this zone: [Singing Caverns by Lundburgerr](https://docs.google.com/document/d/e/2PACX-1vSvXE2KPkz_QJWS9RlQYMp6Wxn7dLno71hM4q0HbPWQmHuUjAo18obJXUDgy8JRW5yU3t8SdLon9ML0/pub)"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-07-Singing-Caverns.png",
+          "role": "layout"
+        },
+        {
+          "type": "paragraph",
+          "text": "Goals"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Locate the Beckoning Clam and take the Humming Pearl",
+            "Defeat the Boss of the area, Diamora, Song of Death"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abandoned-prison",
+      "title": "Abandoned Prison",
+      "kind": "zone",
+      "names": [
+        "Abandoned Prison"
+      ],
+      "slides": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "This area is 100% solved with 4 distinct layouts, but has no simple solution without studying the layouts and tells along the way. There is no simplified solution for this area which is why I recommend checking out this document from Angormus which goes over the four variants that you can find in Abandoned Prison: [Angormus' Abandoned Prison Guide](https://docs.google.com/document/d/1CNtBGap-1ujlNNI4kS0RFiSvhNpv45nok2X5Zb0dXQ4/edit?tab=t.0)"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Goal"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Locate the entrance to Solitary Confinement"
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Points of Interest"
+        },
+        {
+          "type": "paragraph",
+          "text": "Goddess of Justice: Requires Chapel Key (drops from random Monster in Area) to enter. Permanent Buff with a choice between 30% increased Mana or Life Recovery from Flasks"
+        }
+      ]
+    },
+    {
+      "id": "solitary-confinement",
+      "title": "Solitary Confinement",
+      "kind": "zone",
+      "names": [
+        "Solitary Confinement"
+      ],
+      "slides": [
+        {
+          "name": "Solitary Confinement",
+          "image": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-09-Solitary-Confinement.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "This area is 100% solved with a very linear layout. CrimsonCast's advice is: \"Hug the wall that the waves are crashing into\""
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-09-Solitary-Confinement.png",
+          "role": "layout"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Goal"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Defeat the Boss of the area, The Prisoner"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kedge-bay",
+      "title": "Kedge Bay",
+      "kind": "zone",
+      "names": [
+        "Kedge Bay"
+      ],
+      "slides": [
+        {
+          "name": "Kedge Bay",
+          "image": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-03-Kedge%20Bay.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Kedge Bay has a very easy layout and all that is needed is to follow the path and make it to the other side."
+        },
+        {
+          "type": "paragraph",
+          "text": "There are small side areas that players can enter that have Checkpoints on the outside, and an Abandoned Ship can be found that contains a Rare Chest."
+        },
+        {
+          "type": "paragraph",
+          "text": "A Smuggler's Stash can also be found next to a Checkpoint in which you can find another Torn Map Piece, behind which is a Cave full of Gold. These can be ignored if your goal is to get to the end as quickly as possible"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-03-Kedge%20Bay.png",
+          "role": "layout"
+        }
+      ]
+    },
+    {
+      "id": "journeys-end",
+      "title": "Journey's End",
+      "kind": "zone",
+      "names": [
+        "Journey's End"
+      ],
+      "slides": [
+        {
+          "name": "Journey's End",
+          "image": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-04-Journeys_End.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "This area hasn't been thoroughly studied, but the goal is to get to the \"opposite\" side, furthest from where you came in. This is a fairly long and winding area, but the map will push you in the correct direction, with smaller offshoots with some additional content."
+        },
+        {
+          "type": "paragraph",
+          "text": "MAJOR CHANGE IN 0.4"
+        },
+        {
+          "type": "paragraph",
+          "text": "Completing the Dark Mists Quest (defeating Omniphobia) will now grant +2 Weapon Set Skill Points"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-04-Journeys_End.png",
+          "role": "layout"
+        }
+      ]
+    },
+    {
+      "id": "arastas",
+      "title": "Arastas",
+      "kind": "zone",
+      "names": [
+        "Arastas"
+      ],
+      "slides": [
+        {
+          "name": "Arastas",
+          "image": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-12-Arastas.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "CrimsonCasts has provided some very helpful notes for this area: \"This area has been solved and currently has four possible layouts, but only one can occur in each league\""
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-12-Arastas.png",
+          "role": "layout"
+        },
+        {
+          "type": "paragraph",
+          "text": "This area can be broken up into two sections: \"Main Town\" and \"Downtown\" connected by a Coastal Ridge. The Main Town is where you start that contains several buildings, before opening up to a coastal ridge that connects to Downtown with fewer buildings and a more natural rocky/grassy pathway."
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Step 1: Get out of Town; there's nothing of note here.",
+            "Step 2: As soon as you get out of Town, hug the top wall and you should encounter a Checkpoint that leads you up a Bell - clicking this will grant you 3 Exalted Orbs",
+            "Step 3: Directly in line with this Bell, on the opposite side of the Ridge area, you'll find another Bell that will grant you 3 Regal Orbs",
+            "Step 4: Return to the central main path, continue down until you find the arena where you will face Torvian"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "excavation",
+      "title": "Excavation",
+      "kind": "zone",
+      "names": [
+        "The Excavation"
+      ],
+      "slides": [
+        {
+          "name": "The Excavation",
+          "image": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-13-Excavation.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Basic Solution: Pick a wall and hug it, until you make it to the Boss"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-13-Excavation.png",
+          "role": "layout"
+        },
+        {
+          "type": "paragraph",
+          "text": "A more complex, racer-level solution for this area exists, but a more simple way to think of it is as two big blocks connected by a small square. The goal should be to exit the first block, travel through the connecting central square (which usually has a Checkpoint at the start of it), then check the far edges of the second block for the boss arena. This can be done fairly easily if you choose to hug one wall and follow it. This method isn't optimal, but it is easy to follow and better than blindly running through the zone."
+        }
+      ]
+    },
+    {
+      "id": "ngakanu",
+      "title": "Ngakanu",
+      "kind": "zone",
+      "names": [
+        "Ngakanu"
+      ],
+      "slides": [
+        {
+          "name": "Ngakanu",
+          "image": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-14-Ngakanu.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "This area is incredibly easy to navigate with CrimsonCast's Solution: After getting off the boat, you will enter a large building. After leaving the building, you will find a fence with a doorway opening. After passing through this fence doorway, you will be in the main area of the zone. Try to find the boundary edge of the area, then follow that all the way up and it will lead you directly to Heart of the Tribe."
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-14-Ngakanu.png",
+          "role": "layout"
+        }
+      ]
+    },
+    {
+      "id": "heart-of-the-tribe",
+      "title": "Heart of the Tribe",
+      "kind": "zone",
+      "names": [
+        "Heart of the Tribe"
+      ],
+      "slides": [
+        {
+          "name": "Heart of the Tribe",
+          "image": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-15-Heart-of-the-tribe.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crimson's advice for Heart of the Tribe is to enter the zone and continually try to head in a Northerly direction. If you see a Checkpoint, walk in the OPPOSITE direction of that Checkpoint and continue on until you find the final Boss of Act 4"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-15-Heart-of-the-tribe.png",
+          "role": "layout"
+        }
+      ]
+    }
+  ]
+}

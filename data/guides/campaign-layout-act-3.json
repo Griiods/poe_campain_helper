@@ -1,0 +1,820 @@
+{
+  "source": {
+    "url": "https://mobalytics.gg/poe-2/guides/campaign-layout-act-3",
+    "title": "PoE 2 Campaign Layout Guide: Act 3",
+    "author": "Lolcohol",
+    "author_url": "https://mobalytics.gg/poe-2/profile/lolcohol/guides",
+    "updated": "2026-05-23",
+    "description": "Looking to speed through the PoE 2 Campaign? Or maybe you're lost in a zone? Check out this guide to learn the layouts of the Act 3 campaign maps.",
+    "scraped_at": "2026-12-10",
+    "attribution": "Texte et schémas : Lolcohol sur Mobalytics, analyse de layouts par le Campaign Codex. Copie locale."
+  },
+  "act": 3,
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "kind": "general",
+      "names": [],
+      "slides": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Important Note: in Patch 0.5, GGG has stated that several areas in the campaign will be reworked, with several new layout clues and even some areas removed. This guide will be updated after launch to keep it accurate."
+        },
+        {
+          "type": "paragraph",
+          "text": "Although somewhat randomised, many of the zone layouts throughout the Path of Exile 2 campaign are fairly readable which can help making get through them more quickly. This is a basic PoE 2 campaign layout guide to help you have some sense of direction in each of these areas."
+        },
+        {
+          "type": "paragraph",
+          "text": "The images in this guide were created by looking for consistent patterns in each area to create a generalised method for running each zone. The images you see won't perfectly match what you have in game, and your zone orientation and locations of points of interest may be different, but these images do serve as a good guideline. Try to understand the pattern they demonstrate rather than blindly following them and expecting your in-game maps to look identical."
+        },
+        {
+          "type": "paragraph",
+          "text": "If you'd like to get much more detailed insights into the various layouts of the campaign, please join in on the Campaign Codex Discord where hundreds of Exiles are already working to solve the campaign more thoroughly! The Discord server can be found here: [discord.gg/Jdd8589DBy](https://discord.gg/Jdd8589DBy)"
+        },
+        {
+          "type": "paragraph",
+          "text": "This guide covers layouts in Act 3."
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "For Act 1, click here: [Campaign Layout Guide: Act 1](https://mobalytics.gg/poe-2/guides/campaign-layout-act-1)",
+            "For Act 2, click here: [Campaign Layout Guide: Act 2](https://mobalytics.gg/poe-2/guides/campaign-layout-act-2)",
+            "For Act 4, click here: [Campaign Layout Guide: Act 4](https://mobalytics.gg/poe-2/profile/lolcohol/guides/layout-guide-act-4)"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Thanks"
+        },
+        {
+          "type": "paragraph",
+          "text": "Big thank you to the Campaign Codex, especially to Guitaraholic for his huge amount of data collection, collation as well as the Campaign Codex Discord server which players can join to share their layouts and insights."
+        }
+      ]
+    },
+    {
+      "id": "seeds-and-generation",
+      "title": "Seeds and Generation",
+      "kind": "general",
+      "names": [],
+      "slides": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Seeds and Generation"
+        },
+        {
+          "type": "paragraph",
+          "text": "From our analysis of a fairly small sample size of zones (around 30-40 per area), it has become clear that layout seeds exist in PoE 2. This becomes most obvious when comparing Softcore and Hardcore layouts, however this likely only partially explains these different layout seeds."
+        },
+        {
+          "type": "paragraph",
+          "text": "The good news:"
+        },
+        {
+          "type": "paragraph",
+          "text": "In almost all circumstances, a different seed just means that a layout will be rotated, entrances and exits will be swapped, or a point of interest will be mirrored to an opposite side of the area. From our investigation almost all layout patterns are maintained between seeds save for these variations, which means that the logic of how to run the zone is similar, but rotated"
+        }
+      ]
+    },
+    {
+      "id": "orientation-and-legend",
+      "title": "Orientation and Legend",
+      "kind": "general",
+      "names": [],
+      "slides": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Orientation & Legend"
+        },
+        {
+          "type": "paragraph",
+          "text": "It's sometimes hard to describe exactly in which direction to move, so we have opted for using North, East, South and West which correlates to the Top, Right, Bottom and Left-hand side of your screen."
+        },
+        {
+          "type": "paragraph",
+          "text": "Occasionally there will be tips like \"hug the right-hand wall\" from the entrance. In this case, if your character enters a zone facing West with a wall behind them, their right hand would lead the character in a Northerly direction"
+        },
+        {
+          "type": "paragraph",
+          "text": "I have also added a confidence level to convey how sure we are of the consistency of the pattern that we have established."
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Layout-Legend.png",
+          "role": "legend"
+        }
+      ]
+    },
+    {
+      "id": "sandswept-marsh",
+      "title": "Sandswept Marsh",
+      "kind": "zone",
+      "names": [
+        "Sandswept Marsh"
+      ],
+      "slides": [
+        {
+          "name": "Sandswept Marsh",
+          "image": "https://cdn.mobalytics.gg/assets/poe-2/images/guides/a3-layouts/A3-01-Sandswept-Marsh.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Confidence: High"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sandswept Marsh is a fairly linear area that can be thought of as a large rectangle with multiple points of interest along the way. In order to find the entrance to the Ziggurat Encampment, head in the opposite direction from the entrance"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/guides/a3-layouts/A3-01-Sandswept-Marsh.png",
+          "role": "layout"
+        },
+        {
+          "type": "paragraph",
+          "text": "There is another very important point of interest in this area: The Azak Campfire. In this area, you'll find a chest guarded by two Rare enemies that has a guaranteed Lesser Jeweller's Orb in it. Especially on league start, this is a major damage or utility upgrade, so don't forget it."
+        },
+        {
+          "type": "paragraph",
+          "text": "Points of Interest"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Ziggurat Encampment: found on the opposite side of the area from the entrance",
+            "Azak Campfire: found to the left or right of the Ziggurat Encampment entrance. Chest drops a Lesser Jeweller's Orb. You'll know you've found this area when you see a Checkpoint beside several huts covered in large, green leaves.",
+            "Foul Ritual: Rootdredge, a large Unique miniboss can be slain for a Level 9 Uncut Skill Gem. This is usually found in the middle of the first third of the area",
+            "Hanging Tree: there is a large tree with a hanging corpse that can be clicked to obtain a Magic Ring."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Route:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "From the start of the area, establish the orientation of the map by paying attention to the direction in which you leave the small area with the Waypoint, Zarka and The Hooded One",
+            "Continue in the direction you exit the starting area until you hit the opposite far wall and then run along it until you find the Ziggurat Encampment entrance. Grab the Checkpoint but don't go in yet",
+            "From the Ziggurat Encampment entrance, continue running along the wall it spawns on, checking both sides until you find the Azak Campfire. Defeat the Rare enemies here and collect the Lesser Jeweller's Orb from the chest they're guarding."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jungle-ruins",
+      "title": "Jungle Ruins",
+      "kind": "zone",
+      "names": [
+        "Jungle Ruins"
+      ],
+      "slides": [
+        {
+          "name": "Jungle Ruins",
+          "image": "https://cdn.mobalytics.gg/assets/poe-2/images/guides/a3-layouts/A3-02-Jungle-Ruins-2.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Confidence: Medium"
+        },
+        {
+          "type": "paragraph",
+          "text": "Jungle Ruins is a large area with several points of interest. Even though this area is extremely large, it can be navigated more quickly than expected with some guidance."
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/guides/a3-layouts/A3-02-Jungle-Ruins-2.png",
+          "role": "layout"
+        },
+        {
+          "type": "paragraph",
+          "text": "Points of Interest"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Entrance to Infested Barrens: this can be found on the opposite wall from where you enter the zone",
+            "The Venom Crypts and Waypoint: This is an area inside which you will find a quest item that grants your character a [Permanent Buff](https://mobalytics.gg/poe-2/guides/campaign-loot-normal) . It seems to be able to spawn in one of 9 locations, fairly evenly spaced apart",
+            "Mighty Silverfist: This unique Boss should be slain to acquire the Book of Specialisation that he drops, which will grant your character +2 Weapon Set Skill Points. His arena most often spawns in the top third of the area, but occasionally also spawns in the middle"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Optional:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Jungle Grave: Summon Servi to complete this quest to receive a Rare Rawhide or Linen Belt",
+            "Troubled Camp: Gwendolyn Albright can be found and traded with in this area. Check her for upgrades if you find her"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Route:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Instead of running straight into the middle of the zone, follow one of the walls from the entrance and make your way to the opposite side of the area, hoping to stumble upon the Venom Crypts or Might Silverfist along the way",
+            "Once arriving at the opposite end of the area, run along the topside wall until you find the Checkpoint leading you into Infested Barrens. If you found the Venom Crypts and Mighty Silverfist on your way here, continue to the Infested Barrens, otherwise:",
+            "Run slightly away from the wall and scan back and forth for the other important points of interest. If you don't find them in this top third of the area and find yourself blocked off, it's worth taking the Checkpoint at the start of the area to check from there. If you are still unlucky enough to have not found what you're looking for, keep scanning and hoping",
+            "After finding the Waypoint beside the Venom Crypts, instead of going in immediately, take the Checkpoint to the Infested Barrens entrance, go in, get the Waypoint there and take it back to Jungle Valley and enter the Venom Crypts if you've taken care of Silverfist, otherwise search for him, slay him and take his Checkpoint back to the Venom Crypts."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Unfortunately we haven't been able to establish any useful pattern for Venom Crypts to help navigate it more quickly, which is why it isn't the next entry in this guide."
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Layout Clues"
+        },
+        {
+          "type": "paragraph",
+          "text": "Speaking to Gwendolyn Albrite will cause her to point you in the direction of The Infested Barrens and reveal it on your minimap. This is possibly true for speaking to the NPCs in the following two areas."
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/Gwendolyn_Clue.png",
+          "role": "clue"
+        }
+      ]
+    },
+    {
+      "id": "infested-barrens",
+      "title": "Infested Barrens",
+      "kind": "zone",
+      "names": [
+        "Infested Barrens"
+      ],
+      "slides": [
+        {
+          "name": "Infested Barrens",
+          "image": "https://cdn.mobalytics.gg/assets/poe-2/images/guides/a3-layouts/A3-03-Infested-Barrens.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Confidence: Medium"
+        },
+        {
+          "type": "paragraph",
+          "text": "Infested Barrens is another large, somewhat rectangular area with multiple points of interest that we need to tag before moving on to the next zone. Each important Checkpoint can be found along the outside edge of the area, so it makes sense to run along the side walls instead of entering the middle of the area"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/guides/a3-layouts/A3-03-Infested-Barrens.png",
+          "role": "layout"
+        },
+        {
+          "type": "paragraph",
+          "text": "Points of Interest"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Chimeral Wetlands: Found on the outside edge of the area with no major environment clues beside it",
+            "Azak Bog: Found at the end of a long bridge, preceded by a Checkpoint",
+            "The Matlan Waterways: Found beside the Waypoint, Summon Alva and a Checkpoint"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Route"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Run the outside edge and tag each of the Checkpoints before entering any of the areas. Make sure to also collect the Waypoints for later",
+            "Take the Checkpoint to the Azak Bog and complete the area before taking the Waypoint back to the Infested Barrens",
+            "Take the Checkpoint back to the Chimeral Wetlands and continue on"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "If you feel you are too slow and are worried about the Infested Barrens instance closing before you can finish the Azak Bog, instead travel to the Chimeral Wetlands, tag the Waypoint and then take it back to Infested Barrens and continue the route stated above"
+        }
+      ]
+    },
+    {
+      "id": "azak-bog",
+      "title": "Azak Bog",
+      "kind": "zone",
+      "names": [
+        "The Azak Bog"
+      ],
+      "slides": [
+        {
+          "name": "The Azak Bog",
+          "image": "https://cdn.mobalytics.gg/assets/poe-2/images/guides/a3-layouts/A3-14-Azak-Bog.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Confidence: Medium"
+        },
+        {
+          "type": "paragraph",
+          "text": "Azak Bog is one of the most disliked areas because of its size and narrow pathways. Luckily, there seems to be a fairly easy way to locate the boss, which grants you +30 to Maximum Spirit as a [permanent buff](https://mobalytics.gg/poe-2/guides/permanent-buff) in Normal and +40 in Cruel."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ignagduk, the Bog Witch seems to spawn in the top right quadrant of this area. If you imagine this area as a square broken up into four, equally sized blocks, she will spawn in the top right one."
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/guides/a3-layouts/A3-14-Azak-Bog.png",
+          "role": "layout"
+        }
+      ]
+    },
+    {
+      "id": "chimeral-wetlands",
+      "title": "Chimeral Wetlands",
+      "kind": "zone",
+      "names": [
+        "Chimeral Wetlands"
+      ],
+      "slides": [
+        {
+          "name": "Chimeral Wetlands",
+          "image": "https://cdn.mobalytics.gg/assets/poe-2/images/guides/a3-layouts/A3-04-Chimeral%20Wetlands.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Confidence: Medium"
+        },
+        {
+          "type": "paragraph",
+          "text": "In the Chimeral Wetlands you'll need to find Xyclucean's arena to defeat it and continue on to Jinquani's Machinarium. You can also gain access to The Temple of Chaos in this area."
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/guides/a3-layouts/A3-04-Chimeral%20Wetlands.png",
+          "role": "layout"
+        },
+        {
+          "type": "paragraph",
+          "text": "Although the position of these two points of interest change, their orientation appears to be static in that they always face the same direction"
+        },
+        {
+          "type": "paragraph",
+          "text": "Main Points of Interest"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Jinquani's Machinarium Entrance/Xyclucean Arena: Always faces to the left/West. In Softcore leagues, it seemed that hugging the left wall from the entrance made it easiest to find this, but running the same zone in SSF, the opposite was true, despite this arena having the same orientation",
+            "The Temple of Chaos: seemingly always found at the top of the area in a directly North-facing direction"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Route"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Hug the outside wall of the area and follow it until you find whichever point of interest you're looking for",
+            "If you find the Xyclucean Arena first, you can always enter Jinquani's Machinarium and tag the Waypoint and then take it back to this area to find The Temple of Chaos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jiquanis-machinarium",
+      "title": "Jiquani's Machinarium",
+      "kind": "zone",
+      "names": [
+        "Jiquani's Machinarium"
+      ],
+      "slides": [
+        {
+          "name": "Jiquani's Machinarium",
+          "image": "https://cdn.mobalytics.gg/assets/poe-2/images/guides/a3-layouts/A3-05-Jinquanis-Machinarium.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Confidence: Medium"
+        },
+        {
+          "type": "paragraph",
+          "text": "Jiquani's Machinarium has two sections in which you'll need to locate Small Soul Cores to open sets of doors to proceed."
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/guides/a3-layouts/A3-05-Jinquanis-Machinarium.png",
+          "role": "layout"
+        },
+        {
+          "type": "paragraph",
+          "text": "First Section"
+        },
+        {
+          "type": "paragraph",
+          "text": "This small first section has a central room with Alva and two side areas. In one of the side areas to the left or right, you'll find the first Small Soul Core that opens the door beside Alva. There currently aren't any clues to know which side this Core spawns on, but your [loot filter](https://mobalytics.gg/poe-2/guides/loot-filter-guide) may be able to help alert you to the presence of one when you enter its vacinity"
+        },
+        {
+          "type": "paragraph",
+          "text": "Second Section"
+        },
+        {
+          "type": "paragraph",
+          "text": "The second section of this area has a large central corridor and several side rooms in which you can locate additional Soul Cores to open other doors in the area."
+        },
+        {
+          "type": "paragraph",
+          "text": "Points of Interest"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Entrance to Jiquani's Sanctum: pay attention to the direction in which you entered the area. If you draw a straight line from the start of the second section, you'll find the final passage that leads you to Jiquani's Sanctum",
+            "Blackjaw, the Remnant: this optional boss can be slain for a permanent boost of +10% to Fire Resistance in Normal and Cruel difficulties. This boss seemingly spawns on the far left or right of the area"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jiquanis-sanctum",
+      "title": "Jiquani's Sanctum",
+      "kind": "zone",
+      "names": [
+        "Jiquani's Sanctum"
+      ],
+      "slides": [
+        {
+          "name": "Jiquani's Sanctum",
+          "image": "https://cdn.mobalytics.gg/assets/poe-2/images/guides/a3-layouts/A3-06-Jinquanis-Sanctum.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Confidence: High"
+        },
+        {
+          "type": "paragraph",
+          "text": "Jiquani's Sanctum has a very set layout with two areas that are almost perfectly mirrored. In each section, you'll need to locate a Generator and a Medium Soul Core to power each one. Activating each of these will power the boss of the area and grant you a Large Soul Core which you'll need to unlock The Matlan Waterways"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/guides/a3-layouts/A3-06-Jinquanis-Sanctum.png",
+          "role": "layout"
+        },
+        {
+          "type": "paragraph",
+          "text": "In each of the large sections, you'll find a Generator toward the back end of the area. The Medium Soul Cores will spawn randomly throughout the Sanctum, so keep your eyes and ears peeled for them."
+        },
+        {
+          "type": "paragraph",
+          "text": "After activating the first Generator, run to the second and keep a look out for another Medium Soul Core along the way. If you don't find one, here's a speedrunner pro tip:"
+        },
+        {
+          "type": "paragraph",
+          "text": "Instead of scouring the rest of the area for the final Soul Core, tag the Checkpoint by the Generator and press Esc and then Respawn at Checkpoint. The Soul Core has a chance of spawning very close to the Generator and will appear on your minimap as a green exclamation mark ( !)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Just a note: in this area and the previous area, if you Respawn at Checkpoint with a Soul Core in your inventory, it will be removed, so you cannot use this trick to teleport to a Checkpoint after finding a Soul Core."
+        },
+        {
+          "type": "paragraph",
+          "text": "After defeating Zicoatl, return to the Infested Barrens with the Large Soul Core to open the way to The Matlan Waterways."
+        }
+      ]
+    },
+    {
+      "id": "the-matlan-waterways",
+      "title": "The Matlan Waterways",
+      "kind": "zone",
+      "names": [
+        "The Matlan Waterways"
+      ],
+      "slides": [
+        {
+          "name": "The Matlan Waterways",
+          "image": "https://cdn.mobalytics.gg/assets/poe-2/images/guides/a3-layouts/A3-07-Matlan-Waterways.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Confidence: High"
+        },
+        {
+          "type": "paragraph",
+          "text": "There isn't much to say about The Matlan Waterways due to the nature of the area. You'll be unable to proceed until you stand on the correct Pressure Plate that lowers the water to the next platform. Try to have a decent amount of Fire Resistance at the very least for this area and take your time to avoid too many unnecessary deaths."
+        },
+        {
+          "type": "paragraph",
+          "text": "In patch 0.5, this area now connects to the Azak Bog"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/guides/a3-layouts/A3-07-Matlan-Waterways.png",
+          "role": "layout"
+        }
+      ]
+    },
+    {
+      "id": "the-drowned-city",
+      "title": "The Drowned City",
+      "kind": "zone",
+      "names": [
+        "The Drowned City"
+      ],
+      "slides": [
+        {
+          "name": "The Drowned City",
+          "image": "https://cdn.mobalytics.gg/uploads/images/poe-2/A3-Drowned-City-Update.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Confidence: Medium"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Drowned City's layout was slightly changed in 0.2, making it a bit more confusing to navigate. In this area, you'll need to locate the entrance to the Apex of Filth, but also the Molten Vault to collect the Reforging Bench."
+        },
+        {
+          "type": "paragraph",
+          "text": "The area can be thought of as two large blocks, connected by a small area in which players will be ambushed by a pack of monsters. After this area, the way to the Apex of Filth will be found either by turning right, or to the left."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Molten Vault can either be found and the far bottom corner of the first block, or at the right side of the second square, where an Apex of Filth entrance can also sometimes be found."
+        },
+        {
+          "type": "paragraph",
+          "text": "There are more complex racer-level solutions that can be found in the Campaign Codex Discord, but at least this provides a guideline of where the likely spawns are for the Apex of Filth"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/A3-Drowned-City-Update.png",
+          "role": "layout"
+        }
+      ]
+    },
+    {
+      "id": "apex-of-filth",
+      "title": "Apex of Filth",
+      "kind": "zone",
+      "names": [
+        "Apex of Filth"
+      ],
+      "slides": [
+        {
+          "name": "Apex of Filth",
+          "image": "https://cdn.mobalytics.gg/uploads/images/poe-2/A3-Apex-of-Filth-Updated.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Confidence: High"
+        },
+        {
+          "type": "paragraph",
+          "text": "Apex of Filth was changed in 0.2 and now more closely resembles Aggorat with a very easy-to-follow layout. This area can rotate, so when the word \"left\" is used, think of it in relation to the direction the features described below are facing. Thank you to Lailloken for this solution"
+        },
+        {
+          "type": "paragraph",
+          "text": "Route"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "From the entrance, tag the Waypoint and make your way to the central platform that has a Lore Book at the top of it. Proceed in the same direction of the Lore Book and pass under an archway and you should find a Checkpoint",
+            "From the Checkpoint tile, turn \"left\" and cross a small bridge that then forces you \"up\" into the main section of the zone",
+            "The Boss will be found at the top wall of this large main area, at either the far \"left\" or \"right\" side"
+          ]
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/A3-Apex-of-Filth-Updated.png",
+          "role": "layout"
+        }
+      ]
+    },
+    {
+      "id": "temple-of-kopec",
+      "title": "Temple of Kopec",
+      "kind": "zone",
+      "names": [
+        "Temple of Kopec"
+      ],
+      "slides": [
+        {
+          "name": "Temple of Kopec",
+          "image": "https://cdn.mobalytics.gg/assets/poe-2/images/guides/a3-layouts/A3-10-Temple-of-Kopec.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Confidence: High"
+        },
+        {
+          "type": "paragraph",
+          "text": "Temple of Kopec has a triangle layout with the entrance to the next floor in one of the three corners."
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/guides/a3-layouts/A3-10-Temple-of-Kopec.png",
+          "role": "layout"
+        },
+        {
+          "type": "paragraph",
+          "text": "First Floor"
+        },
+        {
+          "type": "paragraph",
+          "text": "Unfortunately, there currently isn't a way to know in which of the corners the entrance will spawn, at least on the first floor. Check each of the corners and proceed up once you find the door"
+        },
+        {
+          "type": "paragraph",
+          "text": "Second Floor"
+        },
+        {
+          "type": "paragraph",
+          "text": "On the second floor, occasionally you will find an impassable rift separating two sections of the triangle. If you find this, the entrance to the boss arena is in the same direction that you cross it. If you don't encounter this rift, check the last two corners to find the way up to the boss room."
+        }
+      ]
+    },
+    {
+      "id": "utzaal",
+      "title": "Utzaal",
+      "kind": "zone",
+      "names": [
+        "Utzaal"
+      ],
+      "slides": [
+        {
+          "name": "Utzaal",
+          "image": "https://cdn.mobalytics.gg/uploads/images/poe-2/a3-utzaal.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Confidence: High"
+        },
+        {
+          "type": "paragraph",
+          "text": "Utzaal has a similar layout toThe Drowned City because it is the same place, but in the past, but it because we don't need to worry about the Molten Vault it is usually easier to run. Spend 10 minutes running this area with the diagram open and it will make complete sense."
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/a3-utzaal.png",
+          "role": "layout"
+        },
+        {
+          "type": "paragraph",
+          "text": "In this area you'll need to defeat Viper Napuatzi who spawns where the ambush occurred in The Drowned City. You'll notice that the path leading up to her arena has a set of distinctive, flat stone blocks."
+        },
+        {
+          "type": "paragraph",
+          "text": "After defeating her, turn either right or left and continue in that direction to find the entrance to Aggorat. If you don't find it in that direction, return to where you left Viper's arena and check the other side. Just past the Checkpoint, you'll find the way up to Aggorat."
+        }
+      ]
+    },
+    {
+      "id": "aggorat",
+      "title": "Aggorat",
+      "kind": "zone",
+      "names": [
+        "Aggorat"
+      ],
+      "slides": [
+        {
+          "name": "Aggorat",
+          "image": "https://cdn.mobalytics.gg/assets/poe-2/images/guides/a3-layouts/A3-12-Aggorat.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Confidence: High"
+        },
+        {
+          "type": "paragraph",
+          "text": "As with many areas in Act 3, Aggorat has a fairly set and distinctive layout that can be learned with minimal effort."
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/guides/a3-layouts/A3-12-Aggorat.png",
+          "role": "layout"
+        },
+        {
+          "type": "paragraph",
+          "text": "Route"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "From the entrance head up and try to find the large platform, full of Vaal worshipping Atziri. You'll hear the distinctive \"Atziri, Atziri\" sound as you approach. This \"worship platform\" is a long flat area with narrow pathways running alongside it.",
+            "Run onto the worship platform, and continue in the same direction until you find an arch with an opening with a Checkpoint on the other side",
+            "From the Checkpoint, the area will open up either to the left or right, with the incorrect direction being a dead end. Go that way then make an immediate turn up in the direction you've been going since the entrance",
+            "Continue going until you find a flat path with a Checkpoint on it that will lead you to a long staircase to The Black Chambers"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "As always, it's hard to perfectly describe this area and you'll need to spend a small amount of time learning it to understand the diagram above slightly better."
+        },
+        {
+          "type": "paragraph",
+          "text": "Point of Interest"
+        },
+        {
+          "type": "paragraph",
+          "text": "In this area, you can use the Sacrificial Dagger to stab the Sacrificial Heart for +2 Weapon Set Skill Points. This is sometimes found on the opposite side, but in line with its usual spawn point."
+        }
+      ]
+    },
+    {
+      "id": "the-black-chambers",
+      "title": "The Black Chambers",
+      "kind": "zone",
+      "names": [
+        "The Black Chambers"
+      ],
+      "slides": [
+        {
+          "name": "The Black Chambers",
+          "image": "https://cdn.mobalytics.gg/assets/poe-2/images/guides/a3-layouts/A3-13-Black-Chambers.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Confidence: High"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Black Chambers has a fairly set layout and can be simplified by thinking of it as three major sections separated by bridges, with Doryani's arena on the opposite side from the entrance"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/guides/a3-layouts/A3-13-Black-Chambers.png",
+          "role": "layout"
+        },
+        {
+          "type": "paragraph",
+          "text": "From the entrance, head either left or right and then up until you find the first bridge. Continue in that direction, weaving in and out of rooms until you find a Checkpoint next to the second major bridge. From there, you'll be crossing more bridges that form as your approach them - try to stay in the middle of the area, keeping the entrance in mind as a guide for the centre line of the zone. Continue up until you find a Checkpoint that leads you to Doryani"
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Closing",
+      "kind": "general",
+      "names": [],
+      "slides": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Thank you to everyone from the Campaign Codex who contributed to this massive project, especially Guitaraholic who helped provide many screenshots that we used as reference. As Acts 4, 5 and 6 are added to the game, we'll continue this project to further map out the campaign and better understand the seed system."
+        },
+        {
+          "type": "paragraph",
+          "text": "If you're interested in learning more, join the Campaign Codex Discord: [discord.gg/Jdd8589DBy](https://discord.gg/Jdd8589DBy)"
+        }
+      ]
+    }
+  ]
+}

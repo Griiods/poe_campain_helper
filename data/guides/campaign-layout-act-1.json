@@ -1,0 +1,1198 @@
+{
+  "source": {
+    "url": "https://mobalytics.gg/poe-2/guides/campaign-layout-act-1",
+    "title": "PoE 2 Campaign Layout Guide: Act 1",
+    "author": "Lolcohol",
+    "author_url": "https://mobalytics.gg/poe-2/profile/lolcohol/guides",
+    "updated": "2026-05-23",
+    "description": "Looking to speed through the PoE 2 Campaign? Or maybe you're lost in a zone? Check out this guide to learn the layouts of the campaign maps.",
+    "scraped_at": "2026-12-10",
+    "attribution": "Texte et schémas : Lolcohol sur Mobalytics, analyse de layouts par le Campaign Codex. Copie locale."
+  },
+  "act": 1,
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "kind": "general",
+      "names": [],
+      "slides": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Important Note: in Patch 0.5, GGG has stated that several areas in the campaign will be reworked, with several new layout clues and even some areas removed. This guide will be updated after launch to keep it accurate."
+        },
+        {
+          "type": "paragraph",
+          "text": "Although somewhat randomised, many of the zone layouts throughout the Path of Exile 2 campaign are fairly readable which can help making get through them more quickly."
+        },
+        {
+          "type": "paragraph",
+          "text": "The layouts in this guide are fairly simple, but you can join the [Campaign Codex Discord](https://discord.gg/Jdd8589DBy) for more detailed analyses of the various areas found throughout the campaign"
+        },
+        {
+          "type": "paragraph",
+          "text": "This guide covers layouts in Act 1."
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "For Act 2, click here: [Campaign Layout Guide: Act 2](https://mobalytics.gg/poe-2/guides/campaign-layout-act-2)",
+            "For Act 3, click here: [Campaign Layout Guide: Act 3](https://mobalytics.gg/poe-2/profile/8d7fc664-ef51-4726-86f5-f4bb4faf5236/guides/d285b8c6-eef0-4b94-9b11-7ab19809c89d)",
+            "For Act 4, click here: [Campaign Layout Guide: Act 4](https://mobalytics.gg/poe-2/profile/lolcohol/guides/layout-guide-act-4)"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The images in this guide were created by looking for consistent patterns in each area to create a generalised method for running each zone. The images you see won't perfectly match what you have in game, and your zone orientation and locations of points of interest may be different, but these images do serve as a good guideline. Try to understand the pattern they demonstrate rather than blindly following them and expecting your in-game maps to look identical."
+        },
+        {
+          "type": "paragraph",
+          "text": "Big thank you to the Campaign Codex team, especially Haddoq for his analysis of zone layouts as well as the early layout images that you can see in this guide, and also to Guitaraholic for his huge amount of data collection, collation as well as the Campaign Codex Discord server which players can join to share their layouts and insights. The Discord server can be found here: discord.gg/Jdd8589DBy"
+        }
+      ]
+    },
+    {
+      "id": "seeds-and-generation",
+      "title": "Seeds and Generation",
+      "kind": "general",
+      "names": [],
+      "slides": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "From our analysis of a fairly small sample size of zones (around 30-40 per area), it has become clear that layout seeds exist in PoE 2. This becomes most obvious when comparing Softcore and Hardcore layouts, however this likely only partially explains these different layout seeds."
+        },
+        {
+          "type": "paragraph",
+          "text": "The good news:"
+        },
+        {
+          "type": "paragraph",
+          "text": "In almost all circumstances, a different seed just means that a layout will be rotated, entrances and exits will be swapped, or a point of interest will be mirrored to an opposite side of the area. From our investigation almost all layout patterns are maintained between seeds save for these variations, which means that the logic of how to run the zone is similar, but rotated"
+        }
+      ]
+    },
+    {
+      "id": "orientation",
+      "title": "Orientation",
+      "kind": "general",
+      "names": [],
+      "slides": [],
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Orientation & Legend"
+        },
+        {
+          "type": "paragraph",
+          "text": "It's sometimes hard to describe exactly in which direction to move, so we have opted for using North, East, South and West which correlates to the Top, Right, Bottom and Left-hand side of your screen."
+        },
+        {
+          "type": "paragraph",
+          "text": "Occasionally there will be tips like \"hug the right-hand wall\" from the entrance. In this case, if your character enters a zone facing West with a wall behind them, their right hand would lead the character in a Northerly direction"
+        },
+        {
+          "type": "paragraph",
+          "text": "I have also added a confidence level to convey how sure we are of the consistency of the pattern that we have established."
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Layout-Legend.png",
+          "role": "legend"
+        }
+      ]
+    },
+    {
+      "id": "clearfell",
+      "title": "Clearfell",
+      "kind": "zone",
+      "names": [
+        "Clearfell"
+      ],
+      "slides": [
+        {
+          "name": "Clearfell",
+          "image": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Clearfell-Seed-1-Pilot.png"
+        },
+        {
+          "name": "Clearfell",
+          "image": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Clearfell-Seed-2-Pilot.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Clearfell-Title.png",
+          "role": "title"
+        },
+        {
+          "type": "paragraph",
+          "text": "Confidence: Very High"
+        },
+        {
+          "type": "paragraph",
+          "text": "Note: Some new layouts for Clearfell do exist and will be included in updates to this guide"
+        },
+        {
+          "type": "paragraph",
+          "text": "Clearfell has a very static, simple layout. In the north you will always find the Boss, which grants +10% to Cold Resistance. To the left and right of the starting zone, there will be two points of interest that can swap depending on your seed."
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Mud Burrow entrance and Waypoint",
+            "Mysterious Campsite that has a Chest with a Level 1 Uncut Skill Gem"
+          ]
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Clearfell-Seed-1-Pilot.png",
+          "role": "layout"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Clearfell-Seed-2-Pilot.png",
+          "role": "layout"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Points of Interest"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Boss: +10% Cold Res",
+            "Mysterious Campsite - Skill Gem (Lvl 1)",
+            "Mud Burrow - Boss drops Lvl 2 Uncut Skill Gem, Quest reward is Uncut Support Gem. Usually ignore this."
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Suggested Route"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Head to the North to kill the boss for the +10% to Cold Resistance buff",
+            "Optional: take a detour to the right or left to the Mysterious Campsite for an additional Lvl 1 Uncut Skill Gem",
+            "Mud Burrow: Grants a Lvl 2 Uncut Skill Gem (Boss Drop) and Lvl 1 Uncut Support (Reward). Not often worth doing."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-grelwood",
+      "title": "The Grelwood",
+      "kind": "zone",
+      "names": [
+        "The Grelwood"
+      ],
+      "slides": [
+        {
+          "name": "The Grelwood",
+          "image": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Grelwood-Pilot.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Grelwood-Title.png",
+          "role": "title"
+        },
+        {
+          "type": "paragraph",
+          "text": "Confidence: High"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Grelwood has four points of interest, most commonly set in a diamond pattern. After entering the zone, head straight and try to find the first point of interest, then head diagonally up or down to find the next and so on. The entrance to The Red Vale is almost always (87% of the time), in the same quadrant of the Brambleghast boss arena"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Grelwood-Pilot.png",
+          "role": "layout"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Points of Interest: Diamond Pattern"
+        },
+        {
+          "type": "paragraph",
+          "text": "Each Point of interest has a chance for:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Tree of Souls + Waypoint",
+            "Boss (Brambleghast) - Uncut Skill Gem (Lvl 1)",
+            "Grim Tangle Entrance",
+            "Areagne’s Hut - Flasks and Uncut Skill Gem (Lvl 1)"
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Suggested Route"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "If you find the Grim Tangle, enter the zone, grab the waypoint and go back out",
+            "If you find The Red Vale before finding the Waypoint, you can go in, grab the Waypoint and head back to Grelwood, or clear the Red Vale First",
+            "Follow the diamond pattern"
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Layout Clues"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Locating the River and following it will always lead you to The Red Vale"
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Magical Glowing Roots will lead you to the Tree of Souls"
+          ]
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/Glowing_Roots.png",
+          "role": "clue"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Following the magical orange mushrooms will lead you to The Grim Tangle entrance"
+          ]
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/Magic_Mushrooms_Clue.png",
+          "role": "clue"
+        }
+      ]
+    },
+    {
+      "id": "the-red-vale",
+      "title": "The Red Vale",
+      "kind": "zone",
+      "names": [
+        "The Red Vale"
+      ],
+      "slides": [
+        {
+          "name": "The Red Vale",
+          "image": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Red-Vale-Pilot.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Red-Vale-Title.png",
+          "role": "title"
+        },
+        {
+          "type": "paragraph",
+          "text": "Confidence: Low"
+        },
+        {
+          "type": "paragraph",
+          "text": "For a more detailed look at the Red Vale, check out the full guide from Angormus here: [Red Vale Layout Guide (Advanced)](https://mobalytics.gg/poe-2/profile/ff4a3533-4d1c-4879-969f-037dd591baf7/guides/3fb84165-3f58-4f83-b111-c07816824e0d)"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Red Vale is, on a very shallow level, a circular pattern. In this area, you will need to find the three Rust Altars to complete the Quest. It seems like there are a few set layouts or environmental clues, but we need a larger sample size to establish a pattern. This might be equivalent to the Mud Flats quest in PoE 1 where something might connect each of the Rust Altars, but we aren't certain yet."
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Red-Vale-Pilot.png",
+          "role": "layout"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Suggested Route"
+        },
+        {
+          "type": "paragraph",
+          "text": "Follow a general loop pattern. The Rust Altars are fairly spread out but occasionally form a vague line or triangular pattern. Occasionally one will spawn in the middle of the zone next to the blood river."
+        },
+        {
+          "type": "paragraph",
+          "text": "Additional Info"
+        },
+        {
+          "type": "paragraph",
+          "text": "A member of the Campaign Codex, tobethebest, has done extensive research on this area if you're interested. It seems there are approximately 8 different potential layouts that can be learned"
+        }
+      ]
+    },
+    {
+      "id": "the-grim-tangle",
+      "title": "The Grim Tangle",
+      "kind": "zone",
+      "names": [
+        "The Grim Tangle"
+      ],
+      "slides": [
+        {
+          "name": "The Grim Tangle",
+          "image": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Grim-Tangle-Pilot.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Grim-Tangle-Title.png",
+          "role": "title"
+        },
+        {
+          "type": "paragraph",
+          "text": "Confidence: Average"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Grim Tangle tends to have a spawn either at the top of the area with an exit at the bottom, or vice versa. The direction in which the area \"opens up\" usually leads you to the exit. There may be more clues to look out for, but by simply heading in the opposite direction of your entrance, you should be able to navigate the area with a bit more confidence"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Grim-Tangle-Pilot.png",
+          "role": "layout"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Known Seeds & Suggested Route"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Bottom: Exit will be at the top",
+            "Top: Exit will be at the bottom (Image above flipped)"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Points of Interest"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Boss - The Rotten Druid: Uncut Support Gem Lvl 1"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Speedrun Tip"
+        },
+        {
+          "type": "paragraph",
+          "text": "After Una spawns in the area, click her to begin her song and immediately press Esc and Respawn at Checkpoint. This will skip her song so you can proceed more quickly"
+        }
+      ]
+    },
+    {
+      "id": "cemetery-of-the-eternals",
+      "title": "Cemetery of the Eternals",
+      "kind": "zone",
+      "names": [
+        "Cemetery of the Eternals"
+      ],
+      "slides": [
+        {
+          "name": "Cemetery of the Eternals",
+          "image": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Cemetery-Pilot.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Cemetery-Title.png",
+          "role": "title"
+        },
+        {
+          "type": "paragraph",
+          "text": "Confidence: Low- NEEDS FURTHER INVESTIGATION"
+        },
+        {
+          "type": "paragraph",
+          "text": "In this area, you'll need to locate both the Tomb of the Consort and Mausoleum of the Praetor. Currently, there isn't an obvious pattern of where these spawn in relation to the entrance, but Haddoq notes that fairly often (57% of the time, based on 30 layouts observed), one of these Tombs will spawn alongside the same wall as the Lachlann boss arena"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Cemetery-Pilot.png",
+          "role": "layout"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Suggested Route"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Fairly often (57+%) one Tomb will spawn alongside the same wall as the Boss arena, so hug one wall and head in that direction, then check the other side",
+            "Other than that it seems Tombs tend to spawn along the side walls, where the Sarcophagus with the Normal Rarity Ring seems to favor the far opposite wall.",
+            "Likely you’ll have to circle the area and hope for the best for now until we establish a more clean routing pattern"
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Points of Interest"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Tomb of the Consort",
+            "Mausoleum of the Praetor",
+            "Ancient Ruin Sarcophagus: Normal Rarity Ring"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Speedrun Tip"
+        },
+        {
+          "type": "paragraph",
+          "text": "After defeating Draven and Asinia, open the gates beside the Waypoint and trigger Checkpoint afterwards, then hit Esc and Respawn at Checkpoint - this will skip his long dialogue before the fight"
+        }
+      ]
+    },
+    {
+      "id": "mausoleum-of-the-praetor",
+      "title": "Mausoleum of the Praetor",
+      "kind": "zone",
+      "names": [
+        "Mausoleum of the Praetor"
+      ],
+      "slides": [
+        {
+          "name": "Mausoleum of the Praetor",
+          "image": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Praetor-Pilot.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Praetor-Title.png",
+          "role": "title"
+        },
+        {
+          "type": "paragraph",
+          "text": "Confidence: - High"
+        },
+        {
+          "type": "paragraph",
+          "text": "In this area, you'll need to find the boss arena to defeat Draven for the Sorrow Among Stones quest."
+        },
+        {
+          "type": "paragraph",
+          "text": "CrimsonCasts has a clever solution for this area: the area is laid out in a 6x7 size grid. You will enter the area close to one of the corners of the area. Near the middle of the area, you will find the \"Wheel Tile\", which you can see below. If you draw a straight line between where you came in, through the Wheel Tile and to the far end, you have a 75% chance to find Draven. If you don't find him there, you will find him against the long wall in line with where you entered"
+        },
+        {
+          "type": "paragraph",
+          "text": "Useful tip: The boss arena has a very distinctive ribbed edge which can help to identify it before you see the Checkpoint that leads to it"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Praetor-Pilot.png",
+          "role": "layout"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/Praetor_Solultion_Rough.png",
+          "role": "clue"
+        }
+      ]
+    },
+    {
+      "id": "tomb-of-the-consort",
+      "title": "Tomb of the Consort",
+      "kind": "zone",
+      "names": [
+        "Tomb of the Consort"
+      ],
+      "slides": [
+        {
+          "name": "Tomb of the Consort",
+          "image": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Consort-Pilot.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Consort-Title.png",
+          "role": "title"
+        },
+        {
+          "type": "paragraph",
+          "text": "Confidence: Low - NEEDS FURTHER INVESTIGATION"
+        },
+        {
+          "type": "paragraph",
+          "text": "In this area, you'll need to defeat Asinia for the Sorrow Among Stones quest. No obvious pattern has yet been established, but further investigation will happen to see if any environmental or layout clues can be found."
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Consort-Pilot.png",
+          "role": "layout"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Suggested Route"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Haddoq's Clues: \"Generally, most often the boss area will be along the top of the area. In testing this was disproven once where the boss area was at the center. Area type could be square type or maze type, but follow corridors via the centre to the top and hopefully you’ll find it.\""
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Points of Interest"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Haunted Treasure: spawns a Rare Eternal Knight that drops an Uncut Support Gem Lvl 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hunting-grounds",
+      "title": "Hunting Grounds",
+      "kind": "zone",
+      "names": [
+        "Hunting Grounds"
+      ],
+      "slides": [
+        {
+          "name": "Hunting Grounds",
+          "image": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Hunting-Grounds-Pilot.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Hunting-Grounds-Title.png",
+          "role": "title"
+        },
+        {
+          "type": "paragraph",
+          "text": "Confidence: High"
+        },
+        {
+          "type": "paragraph",
+          "text": "This area has a fairly obvious layout with each point of interest located roughly in each corner of the zone, with an obvious environmental clue that points to The Crowbell boss of the area. A Ritual Encounter can also be found somewhere in the middle of this area and completing it will grant you an Uncut Skill Gem Lvl 4, however this often isn't worth going out of your way to locate."
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Hunting-Grounds-Pilot.png",
+          "role": "layout"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Suggested Route"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Follow the edges and avoid the middle. A point of interest will be found in each corner, or close to the corner, of the area",
+            "If you find the entrance to Ogham Farmlands, go in, get the Waypoint and go back to Hunting Grounds",
+            "If you find entrance to Freythorn, go in, get the Waypoint, and go back to Hunting Grounds",
+            "Crowbell Boss: The tile below precedes the boss room. The Boss arena is preceded by a narrow funnel that leads you to the first area of the fight"
+          ]
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Hunting-Grounds-Boss.png",
+          "role": "boss"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Points of Interest"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Crowbell Boss (Book of Specialisation)",
+            "Ritual Encounter in Middle of Area: Uncut Skill Gem (Lvl 4)",
+            "Ogham Farmlands Entrance",
+            "Freythorn Entrance"
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Layout Clues"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Following the Signpost will lead you to Ogham Farmlands"
+          ]
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/Signpost_Clue.png",
+          "role": "clue"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Following the bloody tracks of the Crowbell will lead you to his arena"
+          ]
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/Footprint_Clue.png",
+          "role": "clue"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Completing the Ritual in the area will spawn locusts that point you directly to Freythorn"
+          ]
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/Locust_Clues.png",
+          "role": "clue"
+        }
+      ]
+    },
+    {
+      "id": "freythorn",
+      "title": "Freythorn",
+      "kind": "zone",
+      "names": [
+        "Freythorn"
+      ],
+      "slides": [
+        {
+          "name": "Freythorn",
+          "image": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Freythorn-Pilot.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Freythorn-Title.png",
+          "role": "title"
+        },
+        {
+          "type": "paragraph",
+          "text": "Confidence: Low - NEEDS FURTHER INVESTIGATION"
+        },
+        {
+          "type": "paragraph",
+          "text": "A truly cursed layout in which you will need to find three Ritual enounters before fighting The King of the Mist boss for [+30 to Maximum Spirit](https://mobalytics.gg/poe-2/guides/permanent-buff) and your first Uncut Spirit Gem. Currently there is no obvious pattern, but further investigation into layouts and environmental tells may help solve this area."
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Freythorn-Pilot.png",
+          "role": "layout"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Suggested Route"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Make a loop and hope for the best",
+            "The boss arena seems to spawn opposite the entrance fairly often, but not always"
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Layout Clues"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "After completing a Ritual, swarms of locusts will spawn, pointing you to the next closest Ritual"
+          ]
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/Freythorn_Clue.png",
+          "role": "clue"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Older clue that may or may not still be active or relevant"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "In the Campaign Codex Discord, Snaggletoes shared a comment on a Reddit thread from u/Immoteph that can help navigate this area a little more easily, assuming you find the boss arena before you find all three of the Rituals."
+        },
+        {
+          "type": "paragraph",
+          "text": "In the boss arena, there will be black magic swirls that will point in the direction of any incomplete Rituals in the area. If you find the arena, go in and pay attention to this to get an idea of the direction in which to find the remaining Ritual encounters"
+        }
+      ]
+    },
+    {
+      "id": "ogham-farmlands",
+      "title": "Ogham Farmlands",
+      "kind": "zone",
+      "names": [
+        "Ogham Farmlands"
+      ],
+      "slides": [
+        {
+          "name": "Ogham Farmlands",
+          "image": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Ogham-Farmlands-Pilot.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Farmlands-Title.png",
+          "role": "title"
+        },
+        {
+          "type": "paragraph",
+          "text": "Confidence: Very High"
+        },
+        {
+          "type": "paragraph",
+          "text": "Angormus has a detailed guide for this area: [Angormus' Ogham Farmlands Guide](https://mobalytics.gg/poe-2/profile/bright-dagger-jyeskx/guides/50615d91-4fea-46e1-b429-5f5da31b3ee9)"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Ogham Farmlands has a very clear layout with an obvious environmental clue that points you to Una's Hut in which you'll find her Lute for a Book of Specialisation as a quest reward."
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Ogham-Farmlands-Pilot.png",
+          "role": "layout"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Points of Interest"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Una’s Hut with her Lute Box will be found behind a long hut beside some carts blocking the way. You’ll need to go around, but will know her hut is behind this hut/cart combo every time"
+          ]
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Ogham-Clue.png",
+          "role": "clue"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Suggested Route"
+        },
+        {
+          "type": "paragraph",
+          "text": "Exit is always on the opposite wall of the entrance"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Head the opposite direction from the entrance. Find the Lute Box",
+            "Continue in the opposite direction from the entrance until you hit the wall. If the exit isn’t there, follow the wall down and you’ll find the entrance to Ogham Village"
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Known Seeds"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Area entrance is Northeast and heads Southwest",
+            "Area entrance is Southeast and heads Northwest (same pattern but rotated)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ogham-village",
+      "title": "Ogham Village",
+      "kind": "zone",
+      "names": [
+        "Ogham Village"
+      ],
+      "slides": [
+        {
+          "name": "Ogham Village",
+          "image": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Ogham-Village-Pilot.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Ogham-Village-Title.png",
+          "role": "title"
+        },
+        {
+          "type": "paragraph",
+          "text": "Confidence: Very High"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ogham Village has a very set layout with The Executioner boss arena always spawning in the Northern portion of the area."
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Ogham-Village-Pilot.png",
+          "role": "layout"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Suggested Route"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Hug the right-hand wall from the entrance and head up (North) toward the boss arena"
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Point of Interest"
+        },
+        {
+          "type": "paragraph",
+          "text": "Renly's Tools: You will need to find Renly’s Tools in this area to unlock the Smithing Bench. This will spawn in a room with a Checkpoint that you will often find by hugging the North wall, but if you don’t find it while following this wall to the boss, take the Waypoint, follow the left-hand wall that leads you South and you will find the Checkpoint with the opening to the room with the Tools in it very shortly"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Known Seeds"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "East-wall spawn: Hug the right-hand wall and go North",
+            "South spawn: Hug the right-hand wall and go North"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-manor-ramparts",
+      "title": "The Manor Ramparts",
+      "kind": "zone",
+      "names": [
+        "The Manor Ramparts"
+      ],
+      "slides": [
+        {
+          "name": "The Manor Ramparts",
+          "image": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Manor-Ramparts-Pilot.png"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Ramparts-Title.png",
+          "role": "title"
+        },
+        {
+          "type": "paragraph",
+          "text": "Confidence: Very High"
+        },
+        {
+          "type": "paragraph",
+          "text": "This area has a very set layout that follows a U-shaped pattern. Two known seeds exist with the U-shaped pattern being mirrored, but this is easy to read from the start of the area and the pattern remains consistent"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Manor-Ramparts-Pilot.png",
+          "role": "layout"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Suggested Route"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Follow the U-shaped pattern. If the area opens up to the bottom left (Southwest), the entrance to The Ogham Manor will be in the North/Northeast"
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Known Seeds"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Downward U-shape: Exit is on the Northeast wall",
+            "Upward U-shape: Exit on the Northwest wall. For this one, if you head to the southwest, you’ll hit a dead-end very quickly and instantly know that it’s a flipped pattern"
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Point of Interest"
+        },
+        {
+          "type": "paragraph",
+          "text": "Gallows: Clicking the hanging body will grant you an Uncut Support Gem (Lvl 1)"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Seed 1: Gallows will be found on the Northwest wall",
+            "Seed 2: Gallows will be found on the Southwest wall"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ogham-manor",
+      "title": "Ogham Manor",
+      "kind": "zone",
+      "names": [
+        "Ogham Manor"
+      ],
+      "slides": [
+        {
+          "name": "Ogham Manor",
+          "label": "First Floor",
+          "image": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Ogham-Manor-First.png"
+        },
+        {
+          "name": "Ogham Manor",
+          "label": "Second Floor",
+          "image": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Ogham-Manor-Second.png"
+        },
+        {
+          "name": "Ogham Manor",
+          "label": "Third Floor",
+          "image": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Ogham-Manor-Third.png"
+        }
+      ],
+      "note": "Un seul nom côté client. Les trois étages se feuillettent.",
+      "blocks": [
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Manor-Title.png",
+          "role": "title"
+        },
+        {
+          "type": "paragraph",
+          "text": "Confidence: High"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Ogham Manor First Floor has a fairly set layout with points of interest maintaining their position, regardless of the seed."
+        },
+        {
+          "type": "paragraph",
+          "text": "The overall pattern of floors 1 2 and 3 means that you'll be heading in the opposite direction from floor to floor"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Ogham-Manor-First.png",
+          "role": "layout"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Suggested Route"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Head Northeast, cross the bridge, keep heading North and kill Candlemass for +10% to Fire Resistance",
+            "From there, head to the right (Southeast) to find the Entrance to Level 2"
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Point of Interest"
+        },
+        {
+          "type": "paragraph",
+          "text": "Candlemass (Boss) will always spawn along the Northeast or Northwest wall"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Known Seeds"
+        },
+        {
+          "type": "paragraph",
+          "text": "Swapped Entrance and Exit"
+        },
+        {
+          "type": "paragraph",
+          "text": "The entrance and exit may swap, but layout is consistent. If you enter from the Northeast, Candlemass will still be found in the same position as the alternate seed, but you'll need to head Southwest to find the second floor instead."
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Notes"
+        },
+        {
+          "type": "paragraph",
+          "text": "Entrance/Exit: Appears as “Stairs” not “Doors” with an arch with a short staircase leading to the next floor"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Manor-Title.png",
+          "role": "title"
+        },
+        {
+          "type": "paragraph",
+          "text": "Confidence: High Medium"
+        },
+        {
+          "type": "paragraph",
+          "text": "Again, head in the opposite direction of the direction of which you entered the zone, cross the bridge and find the entrance to the third floor. Your seed may flip the layout, but the pattern should be fairly consistent."
+        },
+        {
+          "type": "paragraph",
+          "text": "Occasionally this area forms more of a loop than is suggested in the image below and further investigation must be made to understand when this happens"
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Ogham-Manor-Second.png",
+          "role": "layout"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Suggested Route"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Head in the opposite direction of the entrance, cross the bridge, and keep going Northeast to find the Entrance to Level 3",
+            "The area may turn in you in more of a loop than a straight line with a slight detour but this detour isn't often too large"
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Known Seeds"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "If you entered from the Northeast, head Southwest",
+            "If you entered from the Southwest, head Northeast"
+          ]
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Manor-Title.png",
+          "role": "title"
+        },
+        {
+          "type": "paragraph",
+          "text": "Confidence: High"
+        },
+        {
+          "type": "paragraph",
+          "text": "The third floor of Ogham Manor follows a similar pattern where you'll want to find the bridge that leads to the boss room where you fight the Count of Ogham to complete Act 1."
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.mobalytics.gg/assets/poe-2/images/layouts/Ogham-Manor-Third.png",
+          "role": "layout"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "text": "Suggested Route"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Head in the opposite direction from the entrance, find the bridge and the shouting Count of Ogham and head down the elevator to fight the boss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "title": "Summary",
+      "kind": "general",
+      "names": [],
+      "slides": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "This is an early summary after a week of investigation of a fairly limited sample size of zone layouts. We will continue working to make more discoveries that give us a better picture of the campaign zone layouts. We are currently working on Acts 2 and 3 and will release a similar guide once we have established some understandable routes and patterns."
+        },
+        {
+          "type": "paragraph",
+          "text": "If you'd like to join the Campaign Codex project, join the Discord here: discord.gg/Jdd8589DBy"
+        }
+      ]
+    }
+  ]
+}
