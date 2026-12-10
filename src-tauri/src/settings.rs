@@ -202,6 +202,26 @@ mod tests {
     }
 
     #[test]
+    fn saved_position_and_guide_stay_together() {
+        let path = Path::new("settings.json");
+        let saved = parse_file(
+            r#"{"opacity":0.55,"guide_dir":"C:/guides","square":{"x":1992,"y":-12,"width":580,"height":431},"notes":{"x":1182,"y":4,"width":568,"height":379}}"#,
+            path,
+        );
+        assert_eq!(saved.guide_dir.unwrap(), PathBuf::from("C:/guides"));
+        assert_eq!(
+            saved.square.unwrap(),
+            Frame {
+                x: 1992,
+                y: -12,
+                width: 580,
+                height: 431
+            }
+        );
+        assert!(saved.notes.is_some());
+    }
+
+    #[test]
     fn layout_is_kept_and_a_tiny_frame_is_dropped() {
         let path = Path::new("settings.json");
         let saved = parse_file(

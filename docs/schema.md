@@ -4,7 +4,7 @@
 
 | État | Carré | Clics | Topmost | Détection |
 | --- | --- | --- | --- | --- |
-| `Locked` | visible | cadenas, plus les trous décrits au guide | oui si le client est devant | active |
+| `Locked` | visible | le cadenas seulement | oui si le client est devant | active |
 | `Unlocked` | visible, a le focus | tout le rectangle | non requis, la fenêtre est active | active |
 | `Moving` | visible, suit le curseur | capture du glisser | inchangé | active |
 | `Minimized` | minimisé | aucun | non | active |
@@ -97,7 +97,7 @@ Décisions du 10 décembre 2026. Le contenu des zones n'est pas encore figé : l
 
 Un seul dossier, choisi dans le menu, puis retenu. Au lancement suivant il est relu s'il existe encore et contient au moins un JSON. S'il a disparu, le chemin est oublié et le carré redemande un chargement. Si un JSON ne se lit pas, le chemin reste et le menu affiche l'erreur. Le menu peut recharger ce dossier, ou l'oublier pour le prochain lancement.
 
-Sans dossier chargé, le carré montre un gros bouton. Il reçoit le clic même en `Locked` et ouvre le menu. Il disparaît dès que le dossier est chargé.
+Sans dossier chargé, le carré montre un gros bouton. Il ne reçoit le clic qu'une fois le carré déverrouillé, et ouvre le menu. Il disparaît dès que le dossier est chargé.
 
 ### Fichier
 
@@ -127,7 +127,7 @@ Le carrousel ne lit que `slides`. Une bannière, une photo d'indice, un boss ou 
 
 Le carrousel ne montre que `slides`. Les bannières de titre n'en font pas partie. Les photos d'indices restent dans le texte.
 
-Une seule slide : pas de flèches. Plusieurs : flèches en haut du carré, pastilles juste au-dessus de la ligne du nom de zone, et le `label` de la slide s'il existe. Les flèches reçoivent le clic même en `Locked`. Entrer dans une zone ouvre la slide dont le `name` ou l'`id` correspond. Sinon, la première.
+Une seule slide : pas de flèches. Plusieurs : flèches en haut du carré, pastilles juste au-dessus de la ligne du nom de zone, et le `label` de la slide s'il existe. Les flèches ne reçoivent le clic qu'une fois le carré déverrouillé. Entrer dans une zone ouvre la slide dont le `name` ou l'`id` correspond. Sinon, la première.
 
 Slide sans image, ou zone sans slide : le carré affiche le texte brut de la section. Si la fenêtre de texte est ouverte, elle reste vide et le texte reste dans le carré.
 

@@ -65,6 +65,14 @@ body[data-phase="unlocked"] #padlock .lock-open {
   display: block;
 }
 
+body[data-phase="locked"] .panel {
+  pointer-events: none;
+}
+
+body[data-phase="locked"] #padlock {
+  pointer-events: auto;
+}
+
 #square-drag,
 #notes-drag {
   display: none;
@@ -112,11 +120,11 @@ body[data-phase="unlocked"][data-guide="on"][data-notes="closed"] #open-text {
 #load-square {
   display: none;
   position: absolute;
+  z-index: 6;
   left: 24px;
   right: 24px;
-  top: 50%;
+  top: max(56px, calc(50% - 24px));
   height: 48px;
-  margin-top: -24px;
   border: 0;
   border-radius: 10px;
   background: #e7e2d8;

@@ -149,6 +149,7 @@ pub fn run() {
             set_notes,
             notes_ready,
             menu_ready,
+            square_ready,
             quit
         ])
         .run(tauri::generate_context!())
@@ -398,33 +399,41 @@ fn tick(app: &AppHandle) {
     if front == Front::Notes {
         keep_square_with_notes(app);
     }
-    let (hit_test, keep_top, show_load, show_arrows, notes_top) = {
+    let (hit_test, keep_top, notes_gate, notes_locked_open) = {
         let held = models(app);
         let model = held.lock().unwrap_or_else(|poison| poison.into_inner());
         let phase = model.machine.phase;
-        let show_arrows = model.guide.as_ref().is_some_and(|guide| {
-            guide.slide_count(&model.progress.zone_name, &model.progress.zone_id) > 1
-        });
+        let notes_gate = model.notes_open && !model.armed && !model.lock_press;
         (
-            phase == Phase::Locked && !model.armed,
+            phase == Phase::Locked && !model.armed && !model.lock_press,
             matches!(phase, Phase::Locked | Phase::Moving),
-            model.guide.is_none(),
-            show_arrows,
+            notes_gate.then_some(model.notes_locked),
             model.notes_open && model.notes_locked,
         )
     };
     if hit_test && !button_down {
-        let over = cursor_over_controls(app, cursor, show_load, show_arrows);
+        let over = app
+            .get_webview_window(SQUARE)
+            .is_some_and(|window| cursor_over_padlock(&window, cursor));
         set_click_through(app, !over);
     }
-    if !notes_top {
-        set_notes_click_through(app, false);
+    if let Some(notes_locked) = notes_gate {
+        if !button_down {
+            if notes_locked {
+                let over = app
+                    .get_webview_window(NOTES)
+                    .is_some_and(|window| cursor_over_padlock(&window, cursor));
+                set_notes_click_through(app, !over);
+            } else {
+                set_notes_click_through(app, false);
+            }
+        }
     }
     if keep_top {
         let app = app.clone();
         let _ = app.clone().run_on_main_thread(move || reassert_topmost(&app));
     }
-    if notes_top {
+    if notes_locked_open {
         notes_set_topmost(app, true);
     }
     if follow {
@@ -595,60 +604,53 @@ fn reassert_topmost(app: &AppHandle) {
     win::set_topmost(hwnd.0 as isize, true);
 }
 
-fn cursor_over_controls(
-    app: &AppHandle,
-    cursor: (i32, i32),
-    show_load: bool,
-    show_arrows: bool,
-) -> bool {
-    let Some(square) = app.get_webview_window(SQUARE) else {
+fn cursor_over_padlock(window: &WebviewWindow, cursor: (i32, i32)) -> bool {
+    let Ok(origin) = window.inner_position() else {
         return false;
     };
-    let Ok(origin) = square.inner_position() else {
+    let Ok(scale) = window.scale_factor() else {
         return false;
     };
-    let Ok(scale) = square.scale_factor() else {
-        return false;
-    };
-    let Ok(inner) = square.inner_size() else {
-        return false;
-    };
-    let x = cursor.0 as f64;
-    let y = cursor.1 as f64;
-    let width = inner.width as f64 / scale;
-    let height = inner.height as f64 / scale;
-    if cursor_over_pad(origin.x, origin.y, scale, cursor) {
-        return true;
-    }
-    if show_load {
-        let load_left = origin.x as f64 + 24.0 * scale;
-        let load_right = origin.x as f64 + (width - 24.0) * scale;
-        let load_top = origin.y as f64 + (height / 2.0 - 24.0) * scale;
-        let load_bottom = load_top + 48.0 * scale;
-        if x >= load_left && x <= load_right && y >= load_top && y <= load_bottom {
-            return true;
-        }
-    }
-    if show_arrows {
-        let arrow_top = origin.y as f64 + 4.0 * scale;
-        let arrow = 40.0 * scale;
-        let prev = origin.x as f64 + (width - 116.0) * scale;
-        let next = origin.x as f64 + (width - 80.0) * scale;
-        let over = |edge: f64| x >= edge && x <= edge + arrow && y >= arrow_top && y <= arrow_top + arrow;
-        if over(prev) || over(next) {
-            return true;
-        }
-    }
-    false
+    pad_hole(origin.x as f64, origin.y as f64, scale).contains(cursor.0 as f64, cursor.1 as f64)
 }
 
-fn cursor_over_pad(origin_x: i32, origin_y: i32, scale: f64, cursor: (i32, i32)) -> bool {
-    let x = cursor.0 as f64;
-    let y = cursor.1 as f64;
-    let left = origin_x as f64 + PAD_LEFT * scale;
-    let top = origin_y as f64 + PAD_TOP * scale;
+struct Hole {
+    left: f64,
+    top: f64,
+    right: f64,
+    bottom: f64,
+}
+
+impl Hole {
+    fn contains(&self, x: f64, y: f64) -> bool {
+        x >= self.left && x <= self.right && y >= self.top && y <= self.bottom
+    }
+}
+
+fn pad_hole(origin_x: f64, origin_y: f64, scale: f64) -> Hole {
+    let left = origin_x + PAD_LEFT * scale;
+    let top = origin_y + PAD_TOP * scale;
     let size = PAD_SIZE * scale;
-    x >= left && x <= left + size && y >= top && y <= top + size
+    Hole {
+        left,
+        top,
+        right: left + size,
+        bottom: top + size,
+    }
+}
+
+#[tauri::command]
+fn square_ready(app: AppHandle) {
+    let (opacity, loaded, progress) = {
+        let held = models(&app);
+        let model = held.lock().unwrap_or_else(|poison| poison.into_inner());
+        (model.opacity, model.guide.is_some(), model.progress.clone())
+    };
+    emit_state(&app);
+    emit_opacity(&app, opacity);
+    emit_guide(&app, loaded);
+    emit_campaign(&app, &progress);
+    emit_slide(&app);
 }
 
 fn sample_front(app: &AppHandle) -> Front {
@@ -1393,7 +1395,7 @@ fn emit_notes_phase(app: &AppHandle) {
 fn sync_notes_lock(app: &AppHandle, locked: bool) {
     emit_notes_phase(app);
     notes_set_topmost(app, locked);
-    set_notes_click_through(app, false);
+    set_notes_click_through(app, locked);
 }
 
 fn emit_notes(app: &AppHandle, open: bool) {
@@ -1860,4 +1862,19 @@ fn menu_visible(app: &AppHandle) -> bool {
 
 fn models(app: &AppHandle) -> Arc<Mutex<Model>> {
     Arc::clone(&app.state::<Arc<Mutex<Model>>>())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn locked_click_is_only_the_padlock() {
+        let scale = 1.75;
+        let pad = pad_hole(1992.0, -12.0, scale);
+        assert!(pad.contains(pad.left + 2.0, pad.top + 2.0));
+        let middle_x = 1992.0 + 580.0 / 2.0;
+        let middle_y = -12.0 + 431.0 / 2.0;
+        assert!(!pad.contains(middle_x, middle_y));
+    }
 }

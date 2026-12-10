@@ -11,14 +11,6 @@ function applyOpacity(opacity: number) {
   document.documentElement.style.setProperty("--opacity", String(opacity));
 }
 
-void listen<string>("phase", (event) => {
-  applyPhase(event.payload);
-});
-
-void listen<number>("opacity", (event) => {
-  applyOpacity(event.payload);
-});
-
 const layout = document.querySelector<HTMLImageElement>("#layout");
 const layoutLabel = document.querySelector<HTMLElement>("#layout-label");
 const layoutText = document.querySelector<HTMLElement>("#layout-text");
@@ -47,25 +39,30 @@ const dots = document.querySelector<HTMLElement>("#dots");
 const prev = document.querySelector<HTMLButtonElement>("#prev");
 const next = document.querySelector<HTMLButtonElement>("#next");
 
-void listen<boolean>("guide", (event) => {
-  root.dataset.guide = event.payload ? "on" : "off";
-});
-
-void listen<boolean>("notes", (event) => {
-  root.dataset.notes = event.payload ? "open" : "closed";
-  if (!layout || !layoutText || !layout.hidden) {
-    return;
-  }
-  layoutText.hidden = event.payload || layoutText.textContent === "";
-});
-
-void listen<{
-  image: string | null;
-  label: string | null;
-  text: string;
-  index: number;
-  count: number;
-}>("slide", (event) => {
+void Promise.all([
+  listen<string>("phase", (event) => {
+    applyPhase(event.payload);
+  }),
+  listen<number>("opacity", (event) => {
+    applyOpacity(event.payload);
+  }),
+  listen<boolean>("guide", (event) => {
+    root.dataset.guide = event.payload ? "on" : "off";
+  }),
+  listen<boolean>("notes", (event) => {
+    root.dataset.notes = event.payload ? "open" : "closed";
+    if (!layout || !layoutText || !layout.hidden) {
+      return;
+    }
+    layoutText.hidden = event.payload || layoutText.textContent === "";
+  }),
+  listen<{
+    image: string | null;
+    label: string | null;
+    text: string;
+    index: number;
+    count: number;
+  }>("slide", (event) => {
   if (!layout || !layoutLabel || !layoutText || !dots) {
     return;
   }
@@ -97,20 +94,22 @@ void listen<{
       dots.append(dot);
     }
   }
-});
-
-void listen<{ zone_name: string; zone_id: string; level: number | null }>("campaign", (event) => {
-  const bar = document.querySelector<HTMLElement>("#where");
-  const zone = document.querySelector("#zone-name");
-  const level = document.querySelector("#char-level");
-  if (!bar || !zone || !level) {
-    return;
-  }
-  const name = event.payload.zone_name;
-  const value = event.payload.level;
-  zone.textContent = name;
-  level.textContent = value == null ? "Lvl unknown" : `niv. ${value}`;
-  bar.hidden = false;
+}),
+  listen<{ zone_name: string; zone_id: string; level: number | null }>("campaign", (event) => {
+    const bar = document.querySelector<HTMLElement>("#where");
+    const zone = document.querySelector("#zone-name");
+    const level = document.querySelector("#char-level");
+    if (!bar || !zone || !level) {
+      return;
+    }
+    const name = event.payload.zone_name;
+    const value = event.payload.level;
+    zone.textContent = name;
+    level.textContent = value == null ? "Lvl unknown" : `niv. ${value}`;
+    bar.hidden = false;
+  }),
+]).then(() => {
+  void invoke("square_ready");
 });
 
 document.querySelector("#padlock")?.addEventListener("pointerdown", (event) => {
