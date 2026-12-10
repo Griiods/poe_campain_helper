@@ -90,4 +90,4 @@ D'un lancement à l'autre, l'app garde l'opacité, le dossier du guide, la place
 
 ## Guides
 
-Mon bon youpingre ces petit guides sont privés, ne les partage surtout pas. Ils seront purgés de la version officielle si je la release un jour ... Tu peux les trouevr dans [`data/guides`](data/guides).
+Mon bon youpingre ces petit guides sont privés, ne les partage surtout pas. Ils seront purgés de la version officielle si je la release un jour ... Tu peux les trouver dans [`data/guides`](data/guides).
