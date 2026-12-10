@@ -4,11 +4,24 @@ PoE Campain Helper est une application qui permet de vous orienter pendant la ca
 
 Pour les joueurs possédant plusieurs écrans, rien ne vous empêche de déplacer l'application sur votre deuxième moniteur, et de l'opacifier à votre guise via le menu d'options.
 
-Le carré reste verrouillé pendant que vous jouez. La souris le traverse et revient au jeu. Le seul clic qu'il garde est celui du cadenas. Vous l'ouvrez pour déplacer la fenêtre par sa barre du haut, la redimensionner par les bords, ou changer de guide. Un clic dans Path of Exile, ou un second clic sur le cadenas, referme le verrou. Le dessin du cadenas suit cet état, fermé ou ouvert.
+L'application reste verrouillée pendant que vous jouez. Un clic sur le cadenas permet de déverrouiller l'application, et d'interagir avec les éléments de menus. Vous devez déverrouiller l'application pour déplacer la fenêtre par sa barre du haut, la redimensionner via un extendeur sur les bords, ou utiliser les fonctionnalités de l'application :
 
-Le guide suit la zone dans laquelle vous entrez. Quand une zone a plusieurs images, des flèches les font défiler une fois le carré déverrouillé. Un volet de texte peut s'ouvrir à côté : Zone décrit l'endroit où vous êtes, Général garde le reste du guide. Ce volet a son propre cadenas. Verrouillé, les deux onglets passent au gris et les clics le traversent, comme sur le carré.
+- Ouvrir le menu via le premier bouton à droite du cadenas,
+- Afficher dans une deuxième fenêtre le texte associé à la map où vous vous trouvez via le second bouton à droite du cadenas,
+- Lorsque c'est nécessaire, faire défiler les images et le texte via des flèches, situées à gauche de la croix,
+- La croix pour fermer entièrement l'application.
 
-L'application retient le dossier de vos guides, l'opacité, la place et la taille des deux fenêtres, et le fait que le volet soit ouvert. Le nom de la zone et le niveau du personnage sont lus dans le journal du jeu. À chaque lancement, les fenêtres repartent verrouillées.
+Le guide suit la zone dans laquelle vous entrez automatiquement via les logs de Path of Exile 2. Quand une zone a plusieurs images, des flèches les font défiler une fois le carré déverrouillé. Si vous le souhaitez, un volet de texte peut s'ouvrir et être positionné où vous le souhaitez de la même manière que l'application principale. Dans ce volet texte, deux boutons supplémentaires :
+
+- Zone décrit l'endroit où vous êtes
+- Général décrit le reste des conseils, optionnels dans le guide.
+- Ce volet a son propre cadenas.
+
+Verrouillé, les deux onglets passent au gris et ne sont plus modifiables. Attention cependant, les clics de la souris peuvent être pris par l'application au lieu de Path of Exile 2 si vous positionnez votre souris dessus.
+
+Pour charger un guide, rendez-vous dans le menu de l'application. L'application retient le dossier de vos guides, l'opacité, la place et la taille des deux fenêtres, et le fait que le volet texte soit ouvert (ou non).
+
+À chaque lancement, les fenêtres repartent verrouillées.
 
 ## L'exécutable
 
