@@ -35,6 +35,7 @@ struct Model {
     notes_open: bool,
     notes_creating: bool,
     notes_locked: bool,
+    notes_press_locked: bool,
     notes_click_through: bool,
     armed: bool,
     dragging: bool,
@@ -74,6 +75,7 @@ pub fn run() {
                 notes_open: false,
                 notes_creating: false,
                 notes_locked: true,
+                notes_press_locked: false,
                 notes_click_through: false,
                 armed: false,
                 dragging: false,
@@ -243,31 +245,40 @@ fn tick(app: &AppHandle) {
             let scale = model.press_scale.max(1.0);
             let moved = ((dx * dx + dy * dy) as f64) > (DRAG_PX * scale).powi(2);
             let notes_drag = model.drag_label == NOTES;
-            if moved && !model.dragging {
-                model.dragging = true;
-                if !notes_drag {
-                    effects.extend(model.machine.on(Event::DragBegan));
-                }
-            }
-            if !button_down {
-                model.armed = false;
-                if model.dragging {
+            if notes_drag && model.notes_press_locked {
+                if !button_down {
+                    model.armed = false;
                     model.dragging = false;
-                    if notes_drag {
-                        model.notes_locked = true;
-                        notes_lock_sync = Some(true);
-                    } else {
-                        effects.extend(model.machine.on(Event::DragEnded));
-                    }
-                } else if notes_drag {
-                    model.notes_locked = !model.notes_locked;
-                    notes_lock_sync = Some(model.notes_locked);
-                } else {
-                    effects.extend(model.machine.on(Event::ShortClick));
+                    model.notes_locked = false;
+                    notes_lock_sync = Some(false);
                 }
-            } else if model.dragging && !(notes_drag && model.notes_locked) {
-                move_label = model.drag_label.clone();
-                move_to = Some((model.press_window.0 + dx, model.press_window.1 + dy));
+            } else {
+                if moved && !model.dragging {
+                    model.dragging = true;
+                    if !notes_drag {
+                        effects.extend(model.machine.on(Event::DragBegan));
+                    }
+                }
+                if !button_down {
+                    model.armed = false;
+                    if model.dragging {
+                        model.dragging = false;
+                        if notes_drag {
+                            model.notes_locked = true;
+                            notes_lock_sync = Some(true);
+                        } else {
+                            effects.extend(model.machine.on(Event::DragEnded));
+                        }
+                    } else if notes_drag {
+                        model.notes_locked = !model.notes_locked;
+                        notes_lock_sync = Some(model.notes_locked);
+                    } else {
+                        effects.extend(model.machine.on(Event::ShortClick));
+                    }
+                } else if model.dragging {
+                    move_label = model.drag_label.clone();
+                    move_to = Some((model.press_window.0 + dx, model.press_window.1 + dy));
+                }
             }
         }
         if let Some(edge) = model.resize_edge.clone() {
@@ -304,7 +315,13 @@ fn tick(app: &AppHandle) {
             move_label.as_str()
         };
         if let Some(window) = app.get_webview_window(label) {
-            let _ = window.set_position(PhysicalPosition::new(x, y));
+            if label == NOTES {
+                if let Ok(hwnd) = window.hwnd() {
+                    win::move_no_activate(hwnd.0 as isize, x, y);
+                }
+            } else {
+                let _ = window.set_position(PhysicalPosition::new(x, y));
+            }
         }
     }
     if let Some((x, y, width, height)) = resize_to {
@@ -314,8 +331,14 @@ fn tick(app: &AppHandle) {
             resize_label.as_str()
         };
         if let Some(window) = app.get_webview_window(label) {
-            let _ = window.set_position(PhysicalPosition::new(x, y));
-            let _ = window.set_size(tauri::PhysicalSize::new(width as u32, height as u32));
+            if label == NOTES {
+                if let Ok(hwnd) = window.hwnd() {
+                    win::size_no_activate(hwnd.0 as isize, x, y, width, height);
+                }
+            } else {
+                let _ = window.set_position(PhysicalPosition::new(x, y));
+                let _ = window.set_size(tauri::PhysicalSize::new(width as u32, height as u32));
+            }
         }
     }
     apply(app, effects);
@@ -659,6 +682,7 @@ fn arm_notes_lock(app: &AppHandle) {
     }
     model.armed = true;
     model.dragging = false;
+    model.notes_press_locked = model.notes_locked;
     model.drag_label = NOTES.to_string();
     model.press_cursor = win::cursor_pos();
     model.press_window = (position.x, position.y);
@@ -1204,7 +1228,9 @@ fn place_notes_left(app: &AppHandle) {
             y = y.clamp(min_y, max_y.max(min_y));
         }
     }
-    let _ = notes.set_position(PhysicalPosition::new(x, y));
+    if let Ok(hwnd) = notes.hwnd() {
+        win::move_no_activate(hwnd.0 as isize, x, y);
+    }
 }
 
 #[tauri::command]
@@ -1248,9 +1274,6 @@ fn sync_notes_lock(app: &AppHandle, locked: bool) {
     emit_notes_phase(app);
     notes_set_topmost(app, locked);
     set_notes_click_through(app, false);
-    if let Some(notes) = app.get_webview_window(NOTES) {
-        let _ = notes.set_resizable(!locked);
-    }
 }
 
 fn emit_notes(app: &AppHandle, open: bool) {

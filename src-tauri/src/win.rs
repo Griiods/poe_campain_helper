@@ -13,7 +13,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
     EnumWindows, GetCursorPos, GetForegroundWindow, GetShellWindow, GetWindowLongPtrW, GetWindowRect,
     GetWindowTextW, GetAncestor, GetWindowThreadProcessId, IsWindowVisible, SetForegroundWindow,
     SetWindowLongPtrW, SetWindowPos, ShowWindow, GA_ROOT, GWL_EXSTYLE, HWND_NOTOPMOST, HWND_TOPMOST,
-    SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SW_HIDE, SW_SHOWNOACTIVATE,
+    SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER, SW_HIDE, SW_SHOWNOACTIVATE,
     WS_EX_TOPMOST, WS_EX_TRANSPARENT,
 };
 use windows::core::PWSTR;
@@ -173,6 +173,40 @@ pub fn show_no_activate(hwnd_bits: isize) {
         return;
     };
     let _ = unsafe { ShowWindow(hwnd, SW_SHOWNOACTIVATE) };
+}
+
+pub fn move_no_activate(hwnd_bits: isize, x: i32, y: i32) {
+    let Some(hwnd) = hwnd_from(hwnd_bits) else {
+        return;
+    };
+    let _ = unsafe {
+        SetWindowPos(
+            hwnd,
+            None,
+            x,
+            y,
+            0,
+            0,
+            SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE,
+        )
+    };
+}
+
+pub fn size_no_activate(hwnd_bits: isize, x: i32, y: i32, width: i32, height: i32) {
+    let Some(hwnd) = hwnd_from(hwnd_bits) else {
+        return;
+    };
+    let _ = unsafe {
+        SetWindowPos(
+            hwnd,
+            None,
+            x,
+            y,
+            width,
+            height,
+            SWP_NOZORDER | SWP_NOACTIVATE,
+        )
+    };
 }
 
 pub fn hide_in_place(hwnd_bits: isize) {

@@ -241,13 +241,8 @@ body[data-view="notes"] #notes-drag {
 }
 
 body[data-view="notes"][data-phase="locked"] .tabs button,
-body[data-view="notes"][data-phase="locked"] #close-notes,
 body[data-view="notes"][data-phase="locked"] #notes-drag {
   pointer-events: none;
-}
-
-body[data-view="notes"][data-phase="locked"] #close-notes {
-  opacity: 0.45;
 }
 
 #close-notes {
