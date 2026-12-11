@@ -16,16 +16,57 @@ export function fill(host: HTMLElement, blocks: Block[]) {
       const list = document.createElement("ul");
       for (const item of block.items) {
         const line = document.createElement("li");
-        line.textContent = item;
+        appendLinked(line, item);
         list.append(line);
       }
       host.append(list);
       continue;
     }
     const paragraph = document.createElement("p");
-    paragraph.textContent = block.text;
+    appendLinked(paragraph, block.text);
     host.append(paragraph);
   }
+}
+
+const LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|https?:\/\/[^\s)]+/g;
+
+function appendLinked(parent: HTMLElement, text: string) {
+  let last = 0;
+  for (const match of text.matchAll(LINK)) {
+    const index = match.index ?? 0;
+    if (index > last) {
+      parent.append(text.slice(last, index));
+    }
+    const markdownUrl = match[2];
+    if (markdownUrl) {
+      parent.append(anchor(markdownUrl, match[1] ?? markdownUrl));
+      last = index + match[0].length;
+      continue;
+    }
+    const [url, tail] = trimTail(match[0]);
+    parent.append(anchor(url, url));
+    if (tail) {
+      parent.append(tail);
+    }
+    last = index + match[0].length;
+  }
+  if (last < text.length) {
+    parent.append(text.slice(last));
+  }
+}
+
+function trimTail(url: string): [string, string] {
+  const tail = url.match(/[.,;:!?]+$/)?.[0] ?? "";
+  return [url.slice(0, url.length - tail.length), tail];
+}
+
+function anchor(url: string, label: string) {
+  const link = document.createElement("a");
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = label;
+  return link;
 }
 
 export function fillPages(host: HTMLElement, pages: Page[]) {

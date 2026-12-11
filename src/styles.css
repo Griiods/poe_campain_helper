@@ -289,6 +289,10 @@ body[data-view="notes"][data-phase="locked"] .tabs button {
   margin: 0 0 8px;
 }
 
+.notes a {
+  color: #f0d78c;
+}
+
 #close-app {
   right: 8px;
   pointer-events: none;

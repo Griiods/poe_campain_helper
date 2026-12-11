@@ -7,10 +7,23 @@
     "updated": "2026-05-23",
     "description": "Looking to speed through the PoE 2 Campaign? Or maybe you're lost in a zone? Check out this guide to learn the layouts of the Act 3 campaign maps.",
     "scraped_at": "2026-12-10",
-    "attribution": "Texte et schémas : Lolcohol sur Mobalytics, analyse de layouts par le Campaign Codex. Copie locale."
+    "attribution": "Texte et schémas : Lolcohol sur Mobalytics, analyse de layouts par le Campaign Codex. Usage autorisé par Lolcohol. Copie locale."
   },
   "act": 3,
   "sections": [
+    {
+      "id": "credit",
+      "title": "Crédit",
+      "kind": "general",
+      "names": [],
+      "slides": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, avec son autorisation. YouTube : https://www.youtube.com/@Lolcohol Twitter : https://x.com/lolcohol Hébergé sur Mobalytics : https://mobalytics.gg/poe-2/guides/campaign-layout-act-3"
+        }
+      ]
+    },
     {
       "id": "overview",
       "title": "Overview",
@@ -169,6 +182,10 @@
             "Continue in the direction you exit the starting area until you hit the opposite far wall and then run along it until you find the Ziggurat Encampment entrance. Grab the Checkpoint but don't go in yet",
             "From the Ziggurat Encampment entrance, continue running along the wall it spawns on, checking both sides until you find the Azak Campfire. Defeat the Rare enemies here and collect the Lesser Jeweller's Orb from the chest they're guarding."
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-3"
         }
       ]
     },
@@ -255,6 +272,10 @@
           "type": "image",
           "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/Gwendolyn_Clue.png",
           "role": "clue"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-3"
         }
       ]
     },
@@ -314,6 +335,10 @@
         {
           "type": "paragraph",
           "text": "If you feel you are too slow and are worried about the Infested Barrens instance closing before you can finish the Azak Bog, instead travel to the Chimeral Wetlands, tag the Waypoint and then take it back to Infested Barrens and continue the route stated above"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-3"
         }
       ]
     },
@@ -347,6 +372,10 @@
           "type": "image",
           "url": "https://cdn.mobalytics.gg/assets/poe-2/images/guides/a3-layouts/A3-14-Azak-Bog.png",
           "role": "layout"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-3"
         }
       ]
     },
@@ -404,6 +433,10 @@
             "Hug the outside wall of the area and follow it until you find whichever point of interest you're looking for",
             "If you find the Xyclucean Arena first, you can always enter Jinquani's Machinarium and tag the Waypoint and then take it back to this area to find The Temple of Chaos"
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-3"
         }
       ]
     },
@@ -461,6 +494,10 @@
             "Entrance to Jiquani's Sanctum: pay attention to the direction in which you entered the area. If you draw a straight line from the start of the second section, you'll find the final passage that leads you to Jiquani's Sanctum",
             "Blackjaw, the Remnant: this optional boss can be slain for a permanent boost of +10% to Fire Resistance in Normal and Cruel difficulties. This boss seemingly spawns on the far left or right of the area"
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-3"
         }
       ]
     },
@@ -510,6 +547,10 @@
         {
           "type": "paragraph",
           "text": "After defeating Zicoatl, return to the Infested Barrens with the Large Soul Core to open the way to The Matlan Waterways."
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-3"
         }
       ]
     },
@@ -543,6 +584,10 @@
           "type": "image",
           "url": "https://cdn.mobalytics.gg/assets/poe-2/images/guides/a3-layouts/A3-07-Matlan-Waterways.png",
           "role": "layout"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-3"
         }
       ]
     },
@@ -584,6 +629,10 @@
           "type": "image",
           "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/A3-Drowned-City-Update.png",
           "role": "layout"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-3"
         }
       ]
     },
@@ -626,6 +675,10 @@
           "type": "image",
           "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/A3-Apex-of-Filth-Updated.png",
           "role": "layout"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-3"
         }
       ]
     },
@@ -671,6 +724,10 @@
         {
           "type": "paragraph",
           "text": "On the second floor, occasionally you will find an impassable rift separating two sections of the triangle. If you find this, the entrance to the boss arena is in the same direction that you cross it. If you don't encounter this rift, check the last two corners to find the way up to the boss room."
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-3"
         }
       ]
     },
@@ -708,6 +765,10 @@
         {
           "type": "paragraph",
           "text": "After defeating her, turn either right or left and continue in that direction to find the entrance to Aggorat. If you don't find it in that direction, return to where you left Viper's arena and check the other side. Just past the Checkpoint, you'll find the way up to Aggorat."
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-3"
         }
       ]
     },
@@ -763,6 +824,10 @@
         {
           "type": "paragraph",
           "text": "In this area, you can use the Sacrificial Dagger to stab the Sacrificial Heart for +2 Weapon Set Skill Points. This is sometimes found on the opposite side, but in line with its usual spawn point."
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-3"
         }
       ]
     },
@@ -796,6 +861,10 @@
         {
           "type": "paragraph",
           "text": "From the entrance, head either left or right and then up until you find the first bridge. Continue in that direction, weaving in and out of rooms until you find a Checkpoint next to the second major bridge. From there, you'll be crossing more bridges that form as your approach them - try to stay in the middle of the area, keeping the entrance in mind as a guide for the centre line of the zone. Continue up until you find a Checkpoint that leads you to Doryani"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-3"
         }
       ]
     },

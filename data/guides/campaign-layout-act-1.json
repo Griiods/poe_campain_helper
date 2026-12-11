@@ -7,10 +7,23 @@
     "updated": "2026-05-23",
     "description": "Looking to speed through the PoE 2 Campaign? Or maybe you're lost in a zone? Check out this guide to learn the layouts of the campaign maps.",
     "scraped_at": "2026-12-10",
-    "attribution": "Texte et schémas : Lolcohol sur Mobalytics, analyse de layouts par le Campaign Codex. Copie locale."
+    "attribution": "Texte et schémas : Lolcohol sur Mobalytics, analyse de layouts par le Campaign Codex. Usage autorisé par Lolcohol. Copie locale."
   },
   "act": 1,
   "sections": [
+    {
+      "id": "credit",
+      "title": "Crédit",
+      "kind": "general",
+      "names": [],
+      "slides": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, avec son autorisation. YouTube : https://www.youtube.com/@Lolcohol Twitter : https://x.com/lolcohol Hébergé sur Mobalytics : https://mobalytics.gg/poe-2/guides/campaign-layout-act-1"
+        }
+      ]
+    },
     {
       "id": "overview",
       "title": "Overview",
@@ -185,6 +198,10 @@
             "Optional: take a detour to the right or left to the Mysterious Campsite for an additional Lvl 1 Uncut Skill Gem",
             "Mud Burrow: Grants a Lvl 2 Uncut Skill Gem (Boss Drop) and Lvl 1 Uncut Support (Reward). Not often worth doing."
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-1"
         }
       ]
     },
@@ -288,6 +305,10 @@
           "type": "image",
           "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/Magic_Mushrooms_Clue.png",
           "role": "clue"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-1"
         }
       ]
     },
@@ -343,6 +364,10 @@
         {
           "type": "paragraph",
           "text": "A member of the Campaign Codex, tobethebest, has done extensive research on this area if you're interested. It seems there are approximately 8 different potential layouts that can be learned"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-1"
         }
       ]
     },
@@ -409,6 +434,10 @@
         {
           "type": "paragraph",
           "text": "After Una spawns in the area, click her to begin her song and immediately press Esc and Respawn at Checkpoint. This will skip her song so you can proceed more quickly"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-1"
         }
       ]
     },
@@ -479,6 +508,10 @@
         {
           "type": "paragraph",
           "text": "After defeating Draven and Asinia, open the gates beside the Waypoint and trigger Checkpoint afterwards, then hit Esc and Respawn at Checkpoint - this will skip his long dialogue before the fight"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-1"
         }
       ]
     },
@@ -526,6 +559,10 @@
           "type": "image",
           "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/Praetor_Solultion_Rough.png",
           "role": "clue"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-1"
         }
       ]
     },
@@ -584,6 +621,10 @@
           "items": [
             "Haunted Treasure: spawns a Rare Eternal Knight that drops an Uncut Support Gem Lvl 1"
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-1"
         }
       ]
     },
@@ -694,6 +735,10 @@
           "type": "image",
           "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/Locust_Clues.png",
           "role": "clue"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-1"
         }
       ]
     },
@@ -773,6 +818,10 @@
         {
           "type": "paragraph",
           "text": "In the boss arena, there will be black magic swirls that will point in the direction of any incomplete Rituals in the area. If you find the arena, go in and pay attention to this to get an idea of the direction in which to find the remaining Ritual encounters"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-1"
         }
       ]
     },
@@ -858,6 +907,10 @@
             "Area entrance is Northeast and heads Southwest",
             "Area entrance is Southeast and heads Northwest (same pattern but rotated)"
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-1"
         }
       ]
     },
@@ -926,6 +979,10 @@
             "East-wall spawn: Hug the right-hand wall and go North",
             "South spawn: Hug the right-hand wall and go North"
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-1"
         }
       ]
     },
@@ -1002,6 +1059,10 @@
             "Seed 1: Gallows will be found on the Northwest wall",
             "Seed 2: Gallows will be found on the Southwest wall"
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-1"
         }
       ]
     },
@@ -1174,6 +1235,10 @@
           "items": [
             "Head in the opposite direction from the entrance, find the bridge and the shouting Count of Ogham and head down the elevator to fight the boss"
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-1"
         }
       ]
     },

@@ -90,4 +90,14 @@ D'un lancement à l'autre, l'app garde l'opacité, le dossier du guide, la place
 
 ## Guides
 
-Mon bon youpingre ces petit guides sont privés, ne les partage surtout pas. Ils seront purgés de la version officielle si je la release un jour ... Tu peux les trouevr dans [`data/guides`](data/guides).
+Ces guides de layout sont faits par Lolcohol. Il en a autorisé l'usage dans cette application, sans restriction. Il indique qu'ils ne sont pas entièrement à jour.
+
+- [Chaîne YouTube](https://www.youtube.com/@Lolcohol)
+- [Twitter](https://x.com/lolcohol)
+
+Ils sont hébergés sur Mobalytics.
+
+- [PoE 2 Campaign Layout Guide: Act 1](https://mobalytics.gg/poe-2/guides/campaign-layout-act-1), fichier [`campaign-layout-act-1.json`](data/guides/campaign-layout-act-1.json)
+- [PoE 2 Campaign Layout Guide: Act 2](https://mobalytics.gg/poe-2/guides/campaign-layout-act-2), fichier [`campaign-layout-act-2.json`](data/guides/campaign-layout-act-2.json)
+- [PoE 2 Campaign Layout Guide: Act 3](https://mobalytics.gg/poe-2/guides/campaign-layout-act-3), fichier [`campaign-layout-act-3.json`](data/guides/campaign-layout-act-3.json)
+- [PoE 2 Campaign Layout Guide: Act 4](https://mobalytics.gg/poe-2/guides/campaign-layout-act-4), fichier [`campaign-layout-act-4.json`](data/guides/campaign-layout-act-4.json)

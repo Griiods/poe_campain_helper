@@ -7,10 +7,23 @@
     "updated": "2026-05-23",
     "description": "Looking to speed through the PoE 2 Campaign? Or maybe you're lost in a zone? Check out this guide to learn the layouts of the Act 2 campaign maps.",
     "scraped_at": "2026-12-10",
-    "attribution": "Texte et schémas : Lolcohol sur Mobalytics, analyse de layouts par le Campaign Codex. Copie locale."
+    "attribution": "Texte et schémas : Lolcohol sur Mobalytics, analyse de layouts par le Campaign Codex. Usage autorisé par Lolcohol. Copie locale."
   },
   "act": 2,
   "sections": [
+    {
+      "id": "credit",
+      "title": "Crédit",
+      "kind": "general",
+      "names": [],
+      "slides": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, avec son autorisation. YouTube : https://www.youtube.com/@Lolcohol Twitter : https://x.com/lolcohol Hébergé sur Mobalytics : https://mobalytics.gg/poe-2/guides/campaign-layout-act-2"
+        }
+      ]
+    },
     {
       "id": "overview",
       "title": "Overview",
@@ -169,6 +182,10 @@
             "Hug the inside wall after leaving the town area that corresponds with the direction in which the town \"leans\" (eg. Hug the right hand wall if the town leans right, hug the left hand wall if the town leas left)",
             "Continue until you find a narrow canyon that leads to the boss room"
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-2"
         }
       ]
     },
@@ -207,6 +224,10 @@
           "type": "image",
           "url": "https://cdn.mobalytics.gg/assets/poe-2/images/guides/a2-layouts/A2-02-Mawdun-Quarry.png",
           "role": "layout"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-2"
         }
       ]
     },
@@ -245,6 +266,10 @@
         {
           "type": "paragraph",
           "text": "Pro Tip: This boss can deal a ton of damage, so try to get your Fire Resistance as high as possible for this fight and pay attention when she starts swinging her bombs at you!"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-2"
         }
       ]
     },
@@ -325,6 +350,10 @@
         {
           "type": "paragraph",
           "text": "We will do more work to figure out this area. It's likely that the area has several fairly set layouts that can be identified, but this is more advanced and would require studying and memorisation of the area"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-2"
         }
       ]
     },
@@ -366,6 +395,10 @@
         {
           "type": "paragraph",
           "text": "Pro Tip: The boss in this area deals high amounts of Lightning Damage so try to get your Lightning Resistance above 50% to not die! If you have one, equip a Topaz Charm for this fight"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-2"
         }
       ]
     },
@@ -438,6 +471,10 @@
             "If you find a head-shaped tile in the top third of the area like in the image above, Kabala will always spawn either to the left or right of it",
             "The checkpoint for Kabala is always found next to the top of a large, partially buried rounded building and a fairly obvious set of shapes on the minimap that looks like an angry face"
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-2"
         }
       ]
     },
@@ -504,6 +541,10 @@
             "There is a Sarcophagus in the Lost City that you can open for a Level 6/7 Uncut Spirit Gem",
             "The Ninth Treasure of Keth is a large, Rare scarab enemy that drops a Magic Jewel. Just be warned that this monster deals a large amount of damage and fighting it isn't often worth it for the reward"
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-2"
         }
       ]
     },
@@ -591,6 +632,10 @@
         {
           "type": "paragraph",
           "text": "Elemental Offering seems to spawn in either the first or second \"rectangle\" of the area depending on the league type your character is playing in (SC, HC or SSF)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-2"
         }
       ]
     },
@@ -662,6 +707,10 @@
           "type": "image",
           "url": "https://cdn.mobalytics.gg/assets/poe-2/images/guides/a2-layouts/A2-14-Bone-Pits.png",
           "role": "layout"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-2"
         }
       ]
     },
@@ -709,6 +758,10 @@
         {
           "type": "paragraph",
           "text": "Make sure to also locate the area with the Waypoint and the Medallion to complete the Offering to Amrit Quest which grants your character a [permanent buff](https://mobalytics.gg/poe-2/guides/campaign-loot-cruel) after acquiring the Kabala and Sun Clan Relics"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-2"
         }
       ]
     },
@@ -763,6 +816,10 @@
         {
           "type": "paragraph",
           "text": "This is a particularly tough boss, especially if you're playing Hardcore! Staying close to him in a 12 o'clock position for his first phase, and 3 o'clock position for his second phase, can help ensure you aren't killed by his slam attacks. Also be aware of the mobs he spawns as they can be quite deadly too!"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-2"
         }
       ]
     },
@@ -813,6 +870,10 @@
         {
           "type": "paragraph",
           "text": "In order to find the entrance to the Path of Mourning, continue traveling in the opposite direction from the entrance until you make it to the furthest-most edge of the second area with buildings."
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-2"
         }
       ]
     },
@@ -864,6 +925,10 @@
         {
           "type": "paragraph",
           "text": "Similarly to other zones, even if you don't get the 3-3-3 Pattern, the Exit is seemingly always found on the opposite side of the area."
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-2"
         }
       ]
     },
@@ -937,6 +1002,10 @@
             "If you find Sisters of Garukhan along the way, don't click it but instead tag the Checkpoint and come back to it after defeating Tor Gul",
             "If you defeated Tor Gul but didn't locate the Sisters, head back in the opposite direction and explore, keeping in mind FireMCG's tip about the G-shaped tile that spawns this bonus."
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-2"
         }
       ]
     },
@@ -983,6 +1052,10 @@
           "type": "image",
           "url": "https://cdn.mobalytics.gg/assets/poe-2/images/guides/a2-layouts/A2-16-Dreadnought.png",
           "role": "layout"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-2"
         }
       ]
     }

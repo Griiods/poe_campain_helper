@@ -7,10 +7,23 @@
     "updated": "2025-12-08",
     "description": "Looking to speed through the PoE 2 Campaign? Or maybe you're lost in a zone? Check out this guide to learn the layouts of the campaign maps.",
     "scraped_at": "2026-12-10",
-    "attribution": "Texte et schémas : Lolcohol sur Mobalytics, analyse de layouts par le Campaign Codex. Copie locale."
+    "attribution": "Texte et schémas : Lolcohol sur Mobalytics, analyse de layouts par le Campaign Codex. Usage autorisé par Lolcohol. Copie locale."
   },
   "act": 4,
   "sections": [
+    {
+      "id": "credit",
+      "title": "Crédit",
+      "kind": "general",
+      "names": [],
+      "slides": [],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, avec son autorisation. YouTube : https://www.youtube.com/@Lolcohol Twitter : https://x.com/lolcohol Hébergé sur Mobalytics : https://mobalytics.gg/poe-2/guides/campaign-layout-act-4"
+        }
+      ]
+    },
     {
       "id": "overview",
       "title": "Overview",
@@ -137,6 +150,10 @@
             "Beast Pen: Defeating the beasts grants an Uncut Skill and Support Gem",
             "Wrecked Boat: Contains a Torn Map Piece"
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-4"
         }
       ]
     },
@@ -191,6 +208,10 @@
             "Volcanic Nest: Two Rare enemies can be defeated for a Rare Ruby Ring. This room is preceded by a Checkpoint and seems to spawn in line with the entrance",
             "Shrine Room: There is a room that contains a Shrine in which the player will be attacked by swarms of enemies. Not particularly worth doing"
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-4"
         }
       ]
     },
@@ -229,6 +250,10 @@
             "Locate Navali's Gift in the Silent Hall for a permanent buff that grants 5% to Maximum Mana. This is located after area splits off into two directions after the third challenge room",
             "Locate the entrance to Halls of the Dead"
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-4"
         }
       ]
     },
@@ -267,6 +292,10 @@
             "Hinekora Totems: If you imagine the zone laid out like a 9:16 vertical rectangle, the Totems can be found on the corners of that rectangle. Try entering the zone, hugging the left-hand wall and when you find the first Hinekora Totem, keep hugging that same wall to find the next one",
             "Defeat Yama the White: Yama can be found by continuing along the imaginary rectangle that you can see in the image above. After defeating him, enter the Trial of the Ancestors to gain another Book of Specialisation"
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-4"
         }
       ]
     },
@@ -316,6 +345,10 @@
           "items": [
             "The Corpse Nest can be found beside a Checkpoint, and inside you can find another Torn Map Piece"
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-4"
         }
       ]
     },
@@ -373,6 +406,10 @@
             "Petrified Pirate: Another Torn Map Piece can be found from a petrified pirate you may stumble upon",
             "Crabshell Cavern: Contains Clawcrunch, a rare Crab monster that drops an Uncut Support Gem"
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-4"
         }
       ]
     },
@@ -427,6 +464,10 @@
             "Locate the Beckoning Clam and take the Humming Pearl",
             "Defeat the Boss of the area, Diamora, Song of Death"
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-4"
         }
       ]
     },
@@ -463,6 +504,10 @@
         {
           "type": "paragraph",
           "text": "Goddess of Justice: Requires Chapel Key (drops from random Monster in Area) to enter. Permanent Buff with a choice between 30% increased Mana or Life Recovery from Flasks"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-4"
         }
       ]
     },
@@ -500,6 +545,10 @@
           "items": [
             "Defeat the Boss of the area, The Prisoner"
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-4"
         }
       ]
     },
@@ -533,6 +582,10 @@
           "type": "image",
           "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-03-Kedge%20Bay.png",
           "role": "layout"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-4"
         }
       ]
     },
@@ -566,6 +619,10 @@
           "type": "image",
           "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-04-Journeys_End.png",
           "role": "layout"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-4"
         }
       ]
     },
@@ -605,6 +662,10 @@
             "Step 3: Directly in line with this Bell, on the opposite side of the Ridge area, you'll find another Bell that will grant you 3 Regal Orbs",
             "Step 4: Return to the central main path, continue down until you find the arena where you will face Torvian"
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-4"
         }
       ]
     },
@@ -634,6 +695,10 @@
         {
           "type": "paragraph",
           "text": "A more complex, racer-level solution for this area exists, but a more simple way to think of it is as two big blocks connected by a small square. The goal should be to exit the first block, travel through the connecting central square (which usually has a Checkpoint at the start of it), then check the far edges of the second block for the boss arena. This can be done fairly easily if you choose to hug one wall and follow it. This method isn't optimal, but it is easy to follow and better than blindly running through the zone."
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-4"
         }
       ]
     },
@@ -659,6 +724,10 @@
           "type": "image",
           "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-14-Ngakanu.png",
           "role": "layout"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-4"
         }
       ]
     },
@@ -684,6 +753,10 @@
           "type": "image",
           "url": "https://cdn.mobalytics.gg/uploads/images/poe-2/A4-15-Heart-of-the-tribe.png",
           "role": "layout"
+        },
+        {
+          "type": "paragraph",
+          "text": "Guide fait par Lolcohol, hébergé sur Mobalytics. https://mobalytics.gg/poe-2/guides/campaign-layout-act-4"
         }
       ]
     }
